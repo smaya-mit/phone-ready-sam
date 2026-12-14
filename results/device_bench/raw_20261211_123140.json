@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "webgpu",
+  "adapter": "apple apple apple apple",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T17:31:09.268Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1731-p1"
+ },
+ "results": [
+  {
+   "key": "gpu_fp32",
+   "label": "L0 FP32 original (may run out of memory on a phone)",
+   "variant": "fp32-static",
+   "family": "l0-fp32",
+   "input_size": 512,
+   "file": "l0_encoder.fp32_static.onnx",
+   "size_mb": 117.4,
+   "ready_ms_median": 1666.3400000000001,
+   "median_ms": 300.15999999999985,
+   "p10_ms": 273.29399999999987,
+   "p90_ms": 319.1639999999981,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.9999999996094194,
+   "crashes": 0,
+   "times_ms": [
+    274.34000000000015,
+    263.8799999999974,
+    308.77999999999884,
+    287.1800000000003,
+    305.9400000000023,
+    310.59999999999854,
+    345.6600000000035,
+    316.2199999999975,
+    285.1200000000026,
+    294.3799999999974
+   ],
+   "ready_ms": [
+    1666.3400000000001
+   ]
+  }
+ ]
+}

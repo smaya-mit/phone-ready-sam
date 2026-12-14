@@ -1,0 +1,50 @@
+<!-- AI USE DISCLAIMER - Generated with Claude Opus 5.5 (Claude Code) -->
+<!doctype html>
+<meta charset="utf-8">
+<title>GPU probe</title>
+<pre id="out">running…</pre>
+<script type="module">
+// Probe: run one encoder (default: the GPU copy of w8-fp16-bc) on WebGPU and compare its
+// masks with Python. Options: ?enc=<file in models/>&ref=fp32|headline|w8fp16&ep=webgpu|wasm&verbose=1
+// Needs demo/web/ref -> .cache/web_demo_ref (make_reference.py) and the webgpu ORT files.
+import * as ort from "../vendor/ort/ort.webgpu.min.mjs";
+import { Sam, encoderInput } from "../sam.js";
+const out = document.getElementById("out");
+const log = (...a) => { out.textContent += "\n" + a.join(" "); console.log(...a); };
+ort.env.wasm.wasmPaths = {
+  mjs: new URL("../vendor/ort/ort-wasm-simd-threaded.asyncify.mjs", import.meta.url).href,
+  wasm: new URL("../vendor/ort/ort-wasm-simd-threaded.asyncify.wasm", import.meta.url).href,
+};
+ort.env.wasm.numThreads = self.crossOriginIsolated ? 4 : 1;
+ort.env.logLevel = "warning";
+const iou = (a, b) => { let i = 0, u = 0; for (let k = 0; k < a.length; k++) { i += a[k] & b[k]; u += a[k] | b[k]; } return u ? i / u : 1; };
+const unpack = (buf, n) => { const o = new Uint8Array(n); for (let i = 0; i < n; i++) o[i] = (buf[i >> 3] >> (7 - (i & 7))) & 1; return o; };
+try {
+  const ep = new URLSearchParams(location.search).get("ep") || "webgpu";
+  const q = new URLSearchParams(location.search); const encFile = q.get("enc") || "l0_encoder.w8_fp16_bc_webgpu.onnx"; const refKey = q.get("ref") || "w8fp16";
+  const enc = new Uint8Array(await (await fetch(`../models/${encFile}`)).arrayBuffer());
+  const dec = new Uint8Array(await (await fetch("../models/l0_decoder.fp32_4mask.onnx")).arrayBuffer());
+  let t = performance.now();
+  if (q.get("verbose")) ort.env.logLevel = "verbose";
+  const encoder = await Sam.session(ort, enc, { executionProviders: [ep], logSeverityLevel: q.get("verbose") ? 0 : 2 });
+  const decoder = await Sam.session(ort, dec, { executionProviders: ["wasm"] });
+  log(`encoder on ${ep}: session ready in ${(performance.now() - t).toFixed(0)} ms`);
+  const sam = new Sam(ort, encoder, decoder);
+  const cases = await (await fetch("../ref/cases.json")).json();
+  let cur = null; const ious = [], times = [];
+  for (const c of cases) {
+    if (cur !== c.image_id) {
+      const rgb = new Uint8Array(await (await fetch(`../ref/${c.image_id}_rgb.bin`)).arrayBuffer());
+      times.push(await sam.setImage(encoderInput(rgb, c.nh, c.nw, 3), c.h, c.w));
+      cur = c.image_id;
+    }
+    const { mask } = await sam.predict(c.points, c.box);
+    const ref = unpack(new Uint8Array(await (await fetch(`../ref/${c.masks[refKey]}`)).arrayBuffer()), c.h * c.w);
+    ious.push(iou(mask, ref));
+  }
+  const mean = ious.reduce((a, b) => a + b) / ious.length;
+  log(`masks vs Python (${refKey}): mean IoU ${mean.toFixed(4)}, min ${Math.min(...ious).toFixed(4)} over ${ious.length}`);
+  log(`encode times (ms): ${times.map((x) => x.toFixed(0)).join(", ")}`);
+  log("DONE");
+} catch (e) { log("ERROR", e.message || e); }
+</script>

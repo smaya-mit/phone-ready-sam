@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "webgpu",
+  "adapter": "apple apple apple apple",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T16:56:43.464Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1643-p2"
+ },
+ "results": [
+  {
+   "key": "gpu_noact",
+   "label": "L0 V4 weights, FP16 activations",
+   "variant": "headline-webgpu-noact",
+   "family": "l0",
+   "input_size": 512,
+   "file": "l0_encoder.headline_webgpu_noact.onnx",
+   "size_mb": 29.9,
+   "ready_ms_median": 1283.96,
+   "median_ms": 250.67000000000053,
+   "p10_ms": 238.84000000000015,
+   "p90_ms": 260.9399999999999,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.999631167529485,
+   "crashes": 0,
+   "times_ms": [
+    246.6800000000003,
+    255.86000000000013,
+    263.46000000000004,
+    260.65999999999985,
+    252.15999999999985,
+    260.4799999999991,
+    249.1800000000012,
+    247.51999999999953,
+    241.26000000000022,
+    217.0599999999995
+   ],
+   "ready_ms": [
+    1283.96
+   ]
+  }
+ ]
+}

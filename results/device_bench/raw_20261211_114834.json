@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "webgpu",
+  "adapter": "apple apple apple apple",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T16:48:27.128Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1643-p1"
+ },
+ "results": [
+  {
+   "key": "gpu_conv512",
+   "label": "G3b rule, convs with reduction >= 512 in FP32 (33)",
+   "variant": "w8-fp16-bc-webgpu-conv512",
+   "family": "l0",
+   "input_size": 512,
+   "file": "l0_encoder.w8_fp16_bc_webgpu_conv512.onnx",
+   "size_mb": 29.8,
+   "ready_ms_median": 1321.0199999999995,
+   "median_ms": 239.34000000000015,
+   "p10_ms": 227.1780000000005,
+   "p90_ms": 245.49200000000056,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.9996293034738885,
+   "crashes": 0,
+   "times_ms": [
+    239.03999999999996,
+    231.01999999999953,
+    240.19999999999982,
+    244.82000000000062,
+    251.53999999999996,
+    243.17999999999938,
+    239.64000000000033,
+    238.40000000000055,
+    227.48000000000047,
+    224.46000000000095
+   ],
+   "ready_ms": [
+    1321.0199999999995
+   ]
+  }
+ ]
+}

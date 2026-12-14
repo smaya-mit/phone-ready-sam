@@ -1,0 +1,129 @@
+<!-- AI USE DISCLAIMER - Generated with Claude Opus 5.5 (Claude Code) -->
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU crash finder</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 12px; }
+  #out { white-space: pre-wrap; font: 12px ui-monospace, monospace; }
+  #big { font-size: 26px; font-weight: 600; margin: 8px 0; }
+</style>
+<div id="big">starting…</div>
+<div>Keep this page on screen. If Safari shows an error page, open the link again: it carries on.</div>
+<pre id="out"></pre>
+<script type="module">
+// Finds what makes iOS Safari kill the tab during GPU runs (phone_eval.html crashed every
+// 2-3 images on L0, every 20-60 on EdgeSAM). Each setting runs the encoder RUNS times on the
+// bench input, in a fresh page. Progress lives in localStorage, so when the tab dies the next
+// load records "crashed after r runs" for that setting and moves on. Reports go to the laptop
+// (src/eval_on_device.py prints them). ?reset=1 starts over.
+import { Sam } from "../sam.js";
+const out = document.getElementById("out");
+const big = document.getElementById("big");
+const log = (...a) => { out.textContent = a.join(" ") + "\n" + out.textContent; console.log(...a); };
+const report = (msg) => fetch("/api/log", { method: "POST", body: "stress " + msg, keepalive: true }).catch(() => {});
+
+const G2 = "l0_encoder.w8_fp16_bc_webgpu_all16.onnx";
+// What each setting tests, most telling first.
+const SETTINGS = [
+  { name: "g2 encoder only (as phone_eval, lazyRelease)", file: G2, cache: "lazyRelease" },
+  { name: "g2 encoder only, default cache", file: G2 },
+  { name: "g2 + decoder on wasm (10 per encode)", file: G2, decoder: true },
+  { name: "g2 graph opt disabled", file: G2, opt: "disabled" },
+  { name: "g2 graph opt basic", file: G2, opt: "basic" },
+  { name: "g2 layout NCHW", file: G2, layout: "NCHW" },
+  { name: "g2 cache simple", file: G2, cache: "simple" },
+  { name: "g3b demo GPU copy", file: "l0_encoder.w8_fp16_bc_webgpu.onnx" },
+  { name: "fp32 L0", file: "l0_encoder.fp32_static.onnx" },
+  { name: "edgesam-3x", file: "edge_sam_3x_encoder.onnx", size: 1024 },
+];
+
+const KEY = "gpu-stress-v1";
+const params = new URLSearchParams(location.search);
+if (params.has("reset")) { // once: drop it from the address so reloads keep the progress
+  localStorage.removeItem(KEY);
+  params.delete("reset");
+  history.replaceState(null, "", `${location.pathname}${params.size ? "?" + params : ""}`);
+}
+const RUNS = +params.get("runs") || 40;
+const st = JSON.parse(localStorage.getItem(KEY) || '{"i":0,"runs":0,"running":false,"results":[]}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+
+if (st.running) { // the last page died during this setting
+  const r = { setting: SETTINGS[st.i].name, crashed_after: st.runs };
+  st.results.push(r);
+  report(`CRASH ${r.setting}: after ${r.crashed_after} runs`);
+  st.i++; st.running = false; save();
+}
+for (const r of st.results) log(`${r.crashed_after == null ? "ok   " : "CRASH"} ${r.setting}${r.crashed_after == null ? `: ${r.runs} runs, ${r.ms} ms each` : `: after ${r.crashed_after} runs`}`);
+
+async function cachedBytes(url) {
+  const cache = await caches.open("gpu-stress-models");
+  let r = await cache.match(url);
+  if (!r) { r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); await cache.put(url, r.clone()); }
+  return new Uint8Array(await r.arrayBuffer());
+}
+
+try { await navigator.wakeLock?.request("screen"); } catch { /* Auto-Lock off instead */ }
+
+if (st.i >= SETTINGS.length) {
+  big.textContent = "ALL DONE";
+  report("ALL DONE " + JSON.stringify(st.results));
+} else {
+  const s = SETTINGS[st.i];
+  big.textContent = `${st.i + 1} / ${SETTINGS.length}: ${s.name}`;
+  report(`start ${st.i + 1}/${SETTINGS.length} ${s.name}`);
+  st.running = true; st.runs = 0; save();
+  try {
+    const ort = await import("../vendor/ort/ort.webgpu.min.mjs");
+    const build = "ort-wasm-simd-threaded.asyncify";
+    ort.env.wasm.wasmPaths = {
+      mjs: new URL(`../vendor/ort/${build}.mjs`, import.meta.url).href,
+      wasm: new URL(`../vendor/ort/${build}.wasm`, import.meta.url).href,
+    };
+    ort.env.wasm.numThreads = self.crossOriginIsolated ? 4 : 1;
+    const size = s.size || 512;
+    const gpu = { name: "webgpu" };
+    if (s.cache) gpu.storageBufferCacheMode = s.cache;
+    if (s.layout) gpu.preferredLayout = s.layout;
+    const enc = await ort.InferenceSession.create(await cachedBytes(`../models/${s.file}`), {
+      executionProviders: [gpu], graphOptimizationLevel: s.opt || "all",
+    });
+    let sam = null;
+    if (s.decoder) {
+      const dec = await ort.InferenceSession.create(await cachedBytes("../models/l0_decoder.fp32_4mask.onnx"), {
+        executionProviders: ["wasm"], graphOptimizationLevel: "all",
+      });
+      sam = new Sam(ort, enc, dec, { encoderSize: size });
+    }
+    const input = new Float32Array(await (await fetch(`../models/bench/input_${size}.bin`)).arrayBuffer());
+    let total = 0;
+    for (let r = 1; r <= RUNS; r++) {
+      const t = performance.now();
+      if (sam) {
+        await sam.setImage(input, 480, 640);
+        for (let k = 0; k < 10; k++) await sam.predict([], [50 + k, 60, 300, 400]);
+      } else {
+        const x = new ort.Tensor("float32", input, [1, 3, size, size]);
+        const o = await enc.run({ [enc.inputNames[0]]: x });
+        x.dispose();
+        for (const v of Object.values(o)) v.dispose();
+      }
+      total += performance.now() - t;
+      st.runs = r; save();
+      big.textContent = `${st.i + 1} / ${SETTINGS.length}: ${s.name}: ${r} / ${RUNS}`;
+      if (r % 10 === 0) report(`${s.name}: ${r} runs`);
+    }
+    const res = { setting: s.name, runs: RUNS, ms: Math.round(total / RUNS) };
+    st.results.push(res);
+    report(`ok ${s.name}: ${RUNS} runs, ${res.ms} ms each`);
+  } catch (e) {
+    st.results.push({ setting: s.name, crashed_after: st.runs, error: String(e.message || e) });
+    report(`ERROR ${s.name}: ${e.message || e}`);
+  }
+  st.i++; st.running = false; save();
+  setTimeout(() => location.reload(), 1500);
+}
+</script>
+</html>

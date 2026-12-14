@@ -1,0 +1,102 @@
+<!-- AI USE DISCLAIMER - Generated with Claude Opus 5.5 (Claude Code) -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phone-Ready SAM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%236d5efc'/%3E%3C/svg%3E">
+  <script>
+    // A private Hugging Face Space hands the page a signed key (?__sign=...) and expects it on
+    // every file. Browsers block the cookie it would otherwise use inside an embedded page, so
+    // the page passes the key along itself. Locally there is no key and nothing changes.
+    window.SIGN = new URLSearchParams(location.search).get("__sign");
+    window.signed = (u) => (window.SIGN ? u + (u.includes("?") ? "&" : "?") + "__sign=" + encodeURIComponent(window.SIGN) : u);
+    document.write('<link rel="stylesheet" href="' + window.signed("style.css") + '">');
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">MIT 6.5940 · Efficient ML · Project 3</p>
+      <h1>Phone-Ready SAM</h1>
+      <p class="sub">EfficientViT-SAM-L0, compressed and running entirely in this browser. Pick a
+        model, tap the photo, and compare it with the original and with EdgeSAM.</p>
+    </div>
+    <div class="chips">
+      <div class="chip"><b>3.9×</b><span>smaller</span></div>
+      <div class="chip"><b>= FP32</b><span>accuracy on an iPhone GPU</span></div>
+      <div class="chip"><b>1.2×</b><span>faster on an iPhone GPU</span></div>
+    </div>
+    <a id="fullscreen" class="button ghost" target="_blank" rel="noopener" hidden>Open full screen ↗</a>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Processor">
+    <button role="tab" data-ep="webgpu" id="tab-webgpu">
+      <span class="tab-title">GPU</span><span class="tab-sub">WebGPU · recommended</span>
+    </button>
+    <button role="tab" data-ep="wasm" id="tab-wasm">
+      <span class="tab-title">CPU</span><span class="tab-sub">WebAssembly · 4 threads</span>
+    </button>
+  </nav>
+  <p id="tab-note" class="tab-note"></p>
+  <div id="cards" class="cards" role="radiogroup" aria-label="Model"></div>
+
+  <main>
+    <section class="work">
+      <div class="toolbar">
+        <div id="samples" class="samples"></div>
+        <label class="button file">＋ Your photo<input id="file" type="file" accept="image/*"></label>
+      </div>
+      <div class="toolbar">
+        <div class="seg" role="radiogroup" aria-label="Prompt">
+          <button data-mode="object" class="on">● Object</button>
+          <button data-mode="background">● Background</button>
+          <button data-mode="box">▭ Box</button>
+        </div>
+        <button id="clear" class="button ghost">Clear</button>
+      </div>
+      <div id="stage">
+        <canvas id="canvas"></canvas>
+        <div id="busy" hidden><div class="spinner"></div><span id="busy-text">Loading…</span></div>
+      </div>
+      <p id="last" class="note"></p>
+    </section>
+
+    <aside class="panel">
+      <h2 id="panel-title">GPU results</h2>
+      <div id="rows" class="rows"></div>
+      <p id="verdict" class="verdict" hidden></p>
+      <details class="explain">
+        <summary>How to read these numbers</summary>
+        <div id="explain-body"></div>
+      </details>
+      <p id="env" class="note"></p>
+    </aside>
+  </main>
+
+  <footer class="note">
+    <p>Group 8: compression of EfficientViT-SAM-L0 with ONNX Runtime, for MIT 6.5940 (a class
+      project, non-commercial). Masks are computed on this device; the photo never leaves it.
+      Accuracy and iPhone numbers are from the project's runs (session ids under “How to read
+      these numbers”).</p>
+    <details class="credits">
+      <summary>Credits &amp; licenses</summary>
+      <ul>
+        <li><b>EfficientViT-SAM</b> (MIT Han Lab), Apache-2.0: the L0 model we compress.
+          <a href="https://github.com/mit-han-lab/efficientvit" target="_blank" rel="noopener">github.com/mit-han-lab/efficientvit</a></li>
+        <li><b>EdgeSAM</b> (Chong Zhou et al.), S-Lab License 1.0, non-commercial use: the EdgeSAM-3x
+          encoder and decoder, unmodified except two Casts (see the project repo).
+          <a href="https://github.com/chongzhou96/EdgeSAM" target="_blank" rel="noopener">github.com/chongzhou96/EdgeSAM</a></li>
+        <li><b>ONNX Runtime Web</b> (Microsoft), MIT License.
+          <a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">github.com/microsoft/onnxruntime</a></li>
+        <li><b>Sample photos</b>: from COCO (cocodataset.org), originally on Flickr, each under its own
+          Creative Commons license:
+          <span id="photo-credits"></span></li>
+      </ul>
+    </details>
+  </footer>
+
+  <script type="module">import(window.signed("./app.js"));</script>
+</body>
+</html>

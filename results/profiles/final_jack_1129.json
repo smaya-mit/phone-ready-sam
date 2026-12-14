@@ -1,0 +1,4131 @@
+{
+ "session_id": "final_jack_1129",
+ "who": "tannyj17",
+ "cpu": "Apple M4",
+ "profiles": [
+  {
+   "encoder": "l0_encoder.fp32_static.onnx",
+   "profile": "phone-4t-opt_disable-v1",
+   "runs": 20,
+   "run_median_ms": 237.5,
+   "kernel_total_ms": 235.9,
+   "integer_share": 0.0,
+   "convert_share": 0.0,
+   "by_op_type": [
+    {
+     "op": "Conv",
+     "ms": 103.78,
+     "share": 0.44,
+     "nodes": 69
+    },
+    {
+     "op": "Resize",
+     "ms": 79.62,
+     "share": 0.338,
+     "nodes": 3
+    },
+    {
+     "op": "Mul",
+     "ms": 30.09,
+     "share": 0.128,
+     "nodes": 185
+    },
+    {
+     "op": "Add",
+     "ms": 11.71,
+     "share": 0.05,
+     "nodes": 87
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.66,
+     "share": 0.028,
+     "nodes": 30
+    },
+    {
+     "op": "Transpose",
+     "ms": 0.91,
+     "share": 0.004,
+     "nodes": 8
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 0.87,
+     "share": 0.004,
+     "nodes": 2
+    },
+    {
+     "op": "Slice",
+     "ms": 0.63,
+     "share": 0.003,
+     "nodes": 27
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.59,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.26,
+     "share": 0.001,
+     "nodes": 17
+    },
+    {
+     "op": "Div",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Relu",
+     "ms": 0.14,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.11,
+     "share": 0.0,
+     "nodes": 4
+    },
+    {
+     "op": "Cast",
+     "ms": 0.09,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sub",
+     "ms": 0.06,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.06,
+     "share": 0.0,
+     "nodes": 16
+    },
+    {
+     "op": "Unsqueeze",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 15
+    },
+    {
+     "op": "Shape",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 12
+    },
+    {
+     "op": "Gather",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 9
+    },
+    {
+     "op": "ConstantOfShape",
+     "ms": 0.02,
+     "share": 0.0,
+     "nodes": 4
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 39.83
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 39.69
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 8.32
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 6.95
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 6.58
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 6.57
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 6.48
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 6.35
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 4.97
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 4.62
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 3.32
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.91
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv",
+     "op": "Conv",
+     "ms": 2.91
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/point_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.9
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv",
+     "op": "Conv",
+     "ms": 2.87
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.fp32_graphopt_offline.onnx",
+   "profile": "phone-4t-opt_disable-v1",
+   "runs": 20,
+   "run_median_ms": 238.3,
+   "kernel_total_ms": 241.6,
+   "integer_share": 0.0,
+   "convert_share": 0.0,
+   "by_op_type": [
+    {
+     "op": "Resize",
+     "ms": 76.4,
+     "share": 0.316,
+     "nodes": 3
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 56.79,
+     "share": 0.235,
+     "nodes": 11
+    },
+    {
+     "op": "Conv",
+     "ms": 34.51,
+     "share": 0.143,
+     "nodes": 40
+    },
+    {
+     "op": "Mul",
+     "ms": 30.67,
+     "share": 0.127,
+     "nodes": 182
+    },
+    {
+     "op": "FusedConv",
+     "ms": 13.54,
+     "share": 0.056,
+     "nodes": 18
+    },
+    {
+     "op": "Add",
+     "ms": 11.08,
+     "share": 0.046,
+     "nodes": 68
+    },
+    {
+     "op": "Transpose",
+     "ms": 8.95,
+     "share": 0.037,
+     "nodes": 24
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.83,
+     "share": 0.028,
+     "nodes": 30
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 0.89,
+     "share": 0.004,
+     "nodes": 2
+    },
+    {
+     "op": "Split",
+     "ms": 0.44,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.43,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.3,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.2,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.18,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Relu",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Sub",
+     "ms": 0.06,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 39.88
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 36.45
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_20",
+     "op": "NhwcFusedConv",
+     "ms": 7.36
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_48",
+     "op": "NhwcFusedConv",
+     "ms": 6.33
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_24",
+     "op": "NhwcFusedConv",
+     "ms": 6.23
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_44",
+     "op": "NhwcFusedConv",
+     "ms": 6.22
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_32",
+     "op": "NhwcFusedConv",
+     "ms": 6.14
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_40",
+     "op": "NhwcFusedConv",
+     "ms": 5.98
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_28",
+     "op": "NhwcFusedConv",
+     "ms": 5.62
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_16",
+     "op": "NhwcFusedConv",
+     "ms": 5.47
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_36",
+     "op": "NhwcFusedConv",
+     "ms": 5.14
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 3.63
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.95
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/point_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.88
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.47
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 303.3,
+   "kernel_total_ms": 303.6,
+   "integer_share": 0.467,
+   "convert_share": 0.031,
+   "by_op_type": [
+    {
+     "op": "ConvInteger",
+     "ms": 141.38,
+     "share": 0.466,
+     "nodes": 69
+    },
+    {
+     "op": "Resize",
+     "ms": 88.18,
+     "share": 0.29,
+     "nodes": 3
+    },
+    {
+     "op": "Mul",
+     "ms": 31.8,
+     "share": 0.105,
+     "nodes": 320
+    },
+    {
+     "op": "Add",
+     "ms": 15.75,
+     "share": 0.052,
+     "nodes": 144
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "ms": 9.35,
+     "share": 0.031,
+     "nodes": 75
+    },
+    {
+     "op": "Cast",
+     "ms": 8.19,
+     "share": 0.027,
+     "nodes": 69
+    },
+    {
+     "op": "Tanh",
+     "ms": 5.4,
+     "share": 0.018,
+     "nodes": 30
+    },
+    {
+     "op": "Transpose",
+     "ms": 1.06,
+     "share": 0.003,
+     "nodes": 4
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.02,
+     "share": 0.003,
+     "nodes": 2
+    },
+    {
+     "op": "DynamicQuantizeMatMul",
+     "ms": 0.51,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Split",
+     "ms": 0.32,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Relu",
+     "ms": 0.16,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.13,
+     "share": 0.0,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.11,
+     "share": 0.0,
+     "nodes": 5
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sub",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.0,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 45.88
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 42.23
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 10.71
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 9.62
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 6.14
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.26
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.19
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.14
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.07
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.05
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.02
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.4/context_module/main/aggreg.0/aggreg.0.0/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 4.83
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 4.75
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.3/context_module/main/aggreg.0/aggreg.0.0/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 4.72
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.2/context_module/main/aggreg.0/aggreg.0.0/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 4.69
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic_convonly.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 302.0,
+   "kernel_total_ms": 300.5,
+   "integer_share": 0.465,
+   "convert_share": 0.03,
+   "by_op_type": [
+    {
+     "op": "ConvInteger",
+     "ms": 139.61,
+     "share": 0.465,
+     "nodes": 69
+    },
+    {
+     "op": "Resize",
+     "ms": 88.34,
+     "share": 0.294,
+     "nodes": 3
+    },
+    {
+     "op": "Mul",
+     "ms": 31.69,
+     "share": 0.105,
+     "nodes": 320
+    },
+    {
+     "op": "Add",
+     "ms": 15.67,
+     "share": 0.052,
+     "nodes": 144
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "ms": 9.03,
+     "share": 0.03,
+     "nodes": 67
+    },
+    {
+     "op": "Cast",
+     "ms": 8.11,
+     "share": 0.027,
+     "nodes": 69
+    },
+    {
+     "op": "Tanh",
+     "ms": 5.35,
+     "share": 0.018,
+     "nodes": 30
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 0.98,
+     "share": 0.003,
+     "nodes": 2
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.5,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Split",
+     "ms": 0.32,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.26,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Relu",
+     "ms": 0.14,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.12,
+     "share": 0.0,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.11,
+     "share": 0.0,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.0,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 45.87
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 42.39
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 10.66
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 9.62
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 6.06
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.25
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.14
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.07
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.06
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.06
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 5.04
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 4.77
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.4/context_module/main/aggreg.0/aggreg.0.0/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 4.74
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.3/context_module/main/aggreg.0/aggreg.0.0/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 4.55
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.1/context_module/main/aggreg.0/aggreg.0.0/Conv_quant",
+     "op": "ConvInteger",
+     "ms": 4.49
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.int8_static_minmax.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 178.9,
+   "kernel_total_ms": 176.2,
+   "integer_share": 0.444,
+   "convert_share": 0.221,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 76.81,
+     "share": 0.436,
+     "nodes": 69
+    },
+    {
+     "op": "Mul",
+     "ms": 34.44,
+     "share": 0.195,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 32.81,
+     "share": 0.186,
+     "nodes": 171
+    },
+    {
+     "op": "Add",
+     "ms": 10.81,
+     "share": 0.061,
+     "nodes": 68
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.2,
+     "share": 0.035,
+     "nodes": 30
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 6.06,
+     "share": 0.034,
+     "nodes": 48
+    },
+    {
+     "op": "Resize",
+     "ms": 3.76,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "Transpose",
+     "ms": 1.52,
+     "share": 0.009,
+     "nodes": 18
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.27,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 1.18,
+     "share": 0.007,
+     "nodes": 19
+    },
+    {
+     "op": "Split",
+     "ms": 0.37,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "QLinearMatMul",
+     "ms": 0.33,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.27,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.13,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.06,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_438",
+     "op": "QLinearConv",
+     "ms": 5.32
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_430",
+     "op": "QLinearConv",
+     "ms": 5.3
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_422",
+     "op": "QLinearConv",
+     "ms": 5.27
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_215",
+     "op": "QLinearConv",
+     "ms": 5.23
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_414",
+     "op": "QLinearConv",
+     "ms": 5.21
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_222",
+     "op": "QLinearConv",
+     "ms": 5.19
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_200",
+     "op": "QLinearConv",
+     "ms": 5.17
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_207",
+     "op": "QLinearConv",
+     "ms": 4.61
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_289",
+     "op": "QLinearConv",
+     "ms": 3.39
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_230",
+     "op": "QLinearConv",
+     "ms": 2.81
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.91
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_192",
+     "op": "QLinearConv",
+     "ms": 1.84
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_196",
+     "op": "QLinearConv",
+     "ms": 1.83
+    },
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.75
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/point_conv/conv/Conv_token_297",
+     "op": "QLinearConv",
+     "ms": 1.49
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.int8_static_entropy.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 227.3,
+   "kernel_total_ms": 242.2,
+   "integer_share": 0.415,
+   "convert_share": 0.219,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 98.39,
+     "share": 0.406,
+     "nodes": 69
+    },
+    {
+     "op": "Mul",
+     "ms": 52.39,
+     "share": 0.216,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 45.24,
+     "share": 0.187,
+     "nodes": 171
+    },
+    {
+     "op": "Add",
+     "ms": 16.62,
+     "share": 0.069,
+     "nodes": 68
+    },
+    {
+     "op": "Tanh",
+     "ms": 9.12,
+     "share": 0.038,
+     "nodes": 30
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 7.79,
+     "share": 0.032,
+     "nodes": 48
+    },
+    {
+     "op": "Resize",
+     "ms": 4.93,
+     "share": 0.02,
+     "nodes": 3
+    },
+    {
+     "op": "Transpose",
+     "ms": 1.92,
+     "share": 0.008,
+     "nodes": 18
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.75,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 1.57,
+     "share": 0.006,
+     "nodes": 19
+    },
+    {
+     "op": "Split",
+     "ms": 0.66,
+     "share": 0.003,
+     "nodes": 8
+    },
+    {
+     "op": "QLinearMatMul",
+     "ms": 0.54,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.5,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.29,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.21,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.17,
+     "share": 0.001,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.07,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_414",
+     "op": "QLinearConv",
+     "ms": 7.67
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_430",
+     "op": "QLinearConv",
+     "ms": 6.61
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_200",
+     "op": "QLinearConv",
+     "ms": 6.54
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_215",
+     "op": "QLinearConv",
+     "ms": 6.36
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_207",
+     "op": "QLinearConv",
+     "ms": 6.35
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_422",
+     "op": "QLinearConv",
+     "ms": 6.01
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_222",
+     "op": "QLinearConv",
+     "ms": 5.95
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_438",
+     "op": "QLinearConv",
+     "ms": 5.73
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_289",
+     "op": "QLinearConv",
+     "ms": 4.28
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_230",
+     "op": "QLinearConv",
+     "ms": 3.42
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 2.5
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_192",
+     "op": "QLinearConv",
+     "ms": 2.45
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_196",
+     "op": "QLinearConv",
+     "ms": 2.32
+    },
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 2.25
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/act/Mul_1",
+     "op": "Mul",
+     "ms": 2.22
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.int8_static_percentile.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 204.0,
+   "kernel_total_ms": 203.4,
+   "integer_share": 0.426,
+   "convert_share": 0.22,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 84.73,
+     "share": 0.417,
+     "nodes": 69
+    },
+    {
+     "op": "Mul",
+     "ms": 42.27,
+     "share": 0.208,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 37.93,
+     "share": 0.187,
+     "nodes": 171
+    },
+    {
+     "op": "Add",
+     "ms": 13.35,
+     "share": 0.066,
+     "nodes": 68
+    },
+    {
+     "op": "Tanh",
+     "ms": 7.74,
+     "share": 0.038,
+     "nodes": 30
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 6.76,
+     "share": 0.033,
+     "nodes": 48
+    },
+    {
+     "op": "Resize",
+     "ms": 4.23,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "Transpose",
+     "ms": 1.72,
+     "share": 0.008,
+     "nodes": 18
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 1.4,
+     "share": 0.007,
+     "nodes": 19
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.37,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "Split",
+     "ms": 0.5,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.44,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "QLinearMatMul",
+     "ms": 0.41,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.21,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.16,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.08,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.06,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_200",
+     "op": "QLinearConv",
+     "ms": 5.67
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_215",
+     "op": "QLinearConv",
+     "ms": 5.46
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_207",
+     "op": "QLinearConv",
+     "ms": 5.46
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_414",
+     "op": "QLinearConv",
+     "ms": 5.3
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_422",
+     "op": "QLinearConv",
+     "ms": 5.25
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_430",
+     "op": "QLinearConv",
+     "ms": 5.21
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_222",
+     "op": "QLinearConv",
+     "ms": 5.17
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_438",
+     "op": "QLinearConv",
+     "ms": 5.13
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_289",
+     "op": "QLinearConv",
+     "ms": 3.91
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_230",
+     "op": "QLinearConv",
+     "ms": 3.09
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 2.17
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_192",
+     "op": "QLinearConv",
+     "ms": 2.12
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_196",
+     "op": "QLinearConv",
+     "ms": 2.09
+    },
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.92
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/point_conv/conv/Conv_token_297",
+     "op": "QLinearConv",
+     "ms": 1.84
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a16_percentile_aclip_bc.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 337.5,
+   "kernel_total_ms": 341.1,
+   "integer_share": 0.0,
+   "convert_share": 0.21,
+   "by_op_type": [
+    {
+     "op": "Resize",
+     "ms": 82.2,
+     "share": 0.241,
+     "nodes": 3
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 70.64,
+     "share": 0.207,
+     "nodes": 11
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 55.19,
+     "share": 0.162,
+     "nodes": 436
+    },
+    {
+     "op": "Conv",
+     "ms": 48.85,
+     "share": 0.143,
+     "nodes": 58
+    },
+    {
+     "op": "Mul",
+     "ms": 37.49,
+     "share": 0.11,
+     "nodes": 182
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 16.41,
+     "share": 0.048,
+     "nodes": 160
+    },
+    {
+     "op": "Add",
+     "ms": 13.35,
+     "share": 0.039,
+     "nodes": 87
+    },
+    {
+     "op": "Tanh",
+     "ms": 7.25,
+     "share": 0.021,
+     "nodes": 30
+    },
+    {
+     "op": "Transpose",
+     "ms": 6.88,
+     "share": 0.02,
+     "nodes": 20
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.02,
+     "share": 0.003,
+     "nodes": 2
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.68,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Split",
+     "ms": 0.45,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.26,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.18,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.15,
+     "share": 0.0,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.07,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 42.53
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 39.58
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_218",
+     "op": "NhwcFusedConv",
+     "ms": 8.87
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_224",
+     "op": "NhwcFusedConv",
+     "ms": 8.76
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_242",
+     "op": "NhwcFusedConv",
+     "ms": 8.76
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_248",
+     "op": "NhwcFusedConv",
+     "ms": 8.59
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_236",
+     "op": "NhwcFusedConv",
+     "ms": 8.32
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_206",
+     "op": "NhwcFusedConv",
+     "ms": 7.98
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_212",
+     "op": "NhwcFusedConv",
+     "ms": 7.45
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_230",
+     "op": "NhwcFusedConv",
+     "ms": 7.41
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 3.74
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 3.13
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/point_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.85
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.7
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/point_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.41
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_percentile_aclip_bc.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 182.2,
+   "kernel_total_ms": 180.0,
+   "integer_share": 0.447,
+   "convert_share": 0.222,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 78.91,
+     "share": 0.438,
+     "nodes": 69
+    },
+    {
+     "op": "Mul",
+     "ms": 34.65,
+     "share": 0.192,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 33.68,
+     "share": 0.187,
+     "nodes": 171
+    },
+    {
+     "op": "Add",
+     "ms": 10.91,
+     "share": 0.061,
+     "nodes": 68
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.38,
+     "share": 0.035,
+     "nodes": 30
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 6.23,
+     "share": 0.035,
+     "nodes": 48
+    },
+    {
+     "op": "Resize",
+     "ms": 3.83,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "Transpose",
+     "ms": 1.55,
+     "share": 0.009,
+     "nodes": 18
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.3,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 1.21,
+     "share": 0.007,
+     "nodes": 19
+    },
+    {
+     "op": "Split",
+     "ms": 0.37,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "QLinearMatMul",
+     "ms": 0.34,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.28,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.16,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.13,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.06,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_215",
+     "op": "QLinearConv",
+     "ms": 5.51
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_222",
+     "op": "QLinearConv",
+     "ms": 5.39
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_430",
+     "op": "QLinearConv",
+     "ms": 5.36
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_438",
+     "op": "QLinearConv",
+     "ms": 5.36
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_422",
+     "op": "QLinearConv",
+     "ms": 5.35
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_414",
+     "op": "QLinearConv",
+     "ms": 5.33
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_200",
+     "op": "QLinearConv",
+     "ms": 5.28
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_207",
+     "op": "QLinearConv",
+     "ms": 4.89
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_289",
+     "op": "QLinearConv",
+     "ms": 3.52
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_230",
+     "op": "QLinearConv",
+     "ms": 2.89
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.96
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_192",
+     "op": "QLinearConv",
+     "ms": 1.85
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_196",
+     "op": "QLinearConv",
+     "ms": 1.85
+    },
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.77
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/point_conv/conv/Conv_token_297",
+     "op": "QLinearConv",
+     "ms": 1.55
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 209.2,
+   "kernel_total_ms": 208.2,
+   "integer_share": 0.285,
+   "convert_share": 0.129,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 58.85,
+     "share": 0.283,
+     "nodes": 45
+    },
+    {
+     "op": "Resize",
+     "ms": 48.35,
+     "share": 0.232,
+     "nodes": 3
+    },
+    {
+     "op": "Mul",
+     "ms": 32.35,
+     "share": 0.155,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 24.02,
+     "share": 0.115,
+     "nodes": 139
+    },
+    {
+     "op": "Add",
+     "ms": 11.03,
+     "share": 0.053,
+     "nodes": 70
+    },
+    {
+     "op": "FusedConv",
+     "ms": 8.48,
+     "share": 0.041,
+     "nodes": 10
+    },
+    {
+     "op": "Conv",
+     "ms": 7.47,
+     "share": 0.036,
+     "nodes": 12
+    },
+    {
+     "op": "Tanh",
+     "ms": 5.72,
+     "share": 0.027,
+     "nodes": 30
+    },
+    {
+     "op": "Transpose",
+     "ms": 3.53,
+     "share": 0.017,
+     "nodes": 49
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 2.9,
+     "share": 0.014,
+     "nodes": 26
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 2.29,
+     "share": 0.011,
+     "nodes": 2
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.03,
+     "share": 0.005,
+     "nodes": 2
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.4,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 0.38,
+     "share": 0.002,
+     "nodes": 7
+    },
+    {
+     "op": "Split",
+     "ms": 0.33,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.28,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.23,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Relu",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.12,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sub",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.0,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 46.47
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_150",
+     "op": "QLinearConv",
+     "ms": 4.76
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_143",
+     "op": "QLinearConv",
+     "ms": 4.68
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_282",
+     "op": "QLinearConv",
+     "ms": 4.45
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_278",
+     "op": "QLinearConv",
+     "ms": 4.45
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_270",
+     "op": "QLinearConv",
+     "ms": 4.42
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_266",
+     "op": "QLinearConv",
+     "ms": 4.42
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_128",
+     "op": "QLinearConv",
+     "ms": 4.38
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_135",
+     "op": "QLinearConv",
+     "ms": 4.1
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_181",
+     "op": "QLinearConv",
+     "ms": 3.29
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_158",
+     "op": "QLinearConv",
+     "ms": 2.63
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.55
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.2
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_120",
+     "op": "NhwcFusedConv",
+     "ms": 1.79
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.78
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32_nr.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 177.5,
+   "kernel_total_ms": 175.0,
+   "integer_share": 0.372,
+   "convert_share": 0.168,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 64.68,
+     "share": 0.37,
+     "nodes": 45
+    },
+    {
+     "op": "Mul",
+     "ms": 32.63,
+     "share": 0.186,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 26.26,
+     "share": 0.15,
+     "nodes": 140
+    },
+    {
+     "op": "Add",
+     "ms": 11.15,
+     "share": 0.064,
+     "nodes": 70
+    },
+    {
+     "op": "Conv",
+     "ms": 9.01,
+     "share": 0.051,
+     "nodes": 12
+    },
+    {
+     "op": "FusedConv",
+     "ms": 8.76,
+     "share": 0.05,
+     "nodes": 10
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.17,
+     "share": 0.035,
+     "nodes": 30
+    },
+    {
+     "op": "Resize",
+     "ms": 3.66,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "Transpose",
+     "ms": 3.48,
+     "share": 0.02,
+     "nodes": 48
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 3.14,
+     "share": 0.018,
+     "nodes": 27
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 2.64,
+     "share": 0.015,
+     "nodes": 2
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.23,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 0.42,
+     "share": 0.002,
+     "nodes": 7
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.41,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Split",
+     "ms": 0.33,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.29,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.24,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Relu",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.12,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sub",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_143",
+     "op": "QLinearConv",
+     "ms": 5.33
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_283",
+     "op": "QLinearConv",
+     "ms": 5.32
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_279",
+     "op": "QLinearConv",
+     "ms": 5.29
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_150",
+     "op": "QLinearConv",
+     "ms": 5.23
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_271",
+     "op": "QLinearConv",
+     "ms": 5.2
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_128",
+     "op": "QLinearConv",
+     "ms": 5.07
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_267",
+     "op": "QLinearConv",
+     "ms": 5.02
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_135",
+     "op": "QLinearConv",
+     "ms": 4.57
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_178",
+     "op": "QLinearConv",
+     "ms": 3.39
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_158",
+     "op": "QLinearConv",
+     "ms": 2.79
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.58
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.37
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_120",
+     "op": "NhwcFusedConv",
+     "ms": 2.06
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.84
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_124",
+     "op": "QLinearConv",
+     "ms": 1.77
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k28_nr.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 177.8,
+   "kernel_total_ms": 175.2,
+   "integer_share": 0.397,
+   "convert_share": 0.173,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 68.89,
+     "share": 0.393,
+     "nodes": 49
+    },
+    {
+     "op": "Mul",
+     "ms": 32.88,
+     "share": 0.188,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 26.94,
+     "share": 0.154,
+     "nodes": 139
+    },
+    {
+     "op": "Add",
+     "ms": 10.83,
+     "share": 0.062,
+     "nodes": 69
+    },
+    {
+     "op": "Conv",
+     "ms": 7.66,
+     "share": 0.044,
+     "nodes": 11
+    },
+    {
+     "op": "FusedConv",
+     "ms": 6.74,
+     "share": 0.038,
+     "nodes": 8
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.16,
+     "share": 0.035,
+     "nodes": 30
+    },
+    {
+     "op": "Resize",
+     "ms": 3.7,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "Transpose",
+     "ms": 3.68,
+     "share": 0.021,
+     "nodes": 51
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 3.38,
+     "share": 0.019,
+     "nodes": 28
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.24,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 0.72,
+     "share": 0.004,
+     "nodes": 10
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 0.58,
+     "share": 0.003,
+     "nodes": 1
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.45,
+     "share": 0.003,
+     "nodes": 4
+    },
+    {
+     "op": "Split",
+     "ms": 0.32,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.28,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.22,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Relu",
+     "ms": 0.16,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.12,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sub",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_292",
+     "op": "QLinearConv",
+     "ms": 5.32
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_149",
+     "op": "QLinearConv",
+     "ms": 5.31
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_300",
+     "op": "QLinearConv",
+     "ms": 5.31
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_284",
+     "op": "QLinearConv",
+     "ms": 5.26
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_280",
+     "op": "QLinearConv",
+     "ms": 5.21
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_156",
+     "op": "QLinearConv",
+     "ms": 5.17
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_134",
+     "op": "QLinearConv",
+     "ms": 5.07
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_141",
+     "op": "QLinearConv",
+     "ms": 4.59
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_187",
+     "op": "QLinearConv",
+     "ms": 3.4
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_164",
+     "op": "QLinearConv",
+     "ms": 2.77
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.58
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.32
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.89
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_126",
+     "op": "QLinearConv",
+     "ms": 1.79
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_130",
+     "op": "QLinearConv",
+     "ms": 1.79
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 187.7,
+   "kernel_total_ms": 184.5,
+   "integer_share": 0.422,
+   "convert_share": 0.23,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 77.55,
+     "share": 0.42,
+     "nodes": 69
+    },
+    {
+     "op": "Mul",
+     "ms": 38.06,
+     "share": 0.206,
+     "nodes": 217
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 34.78,
+     "share": 0.188,
+     "nodes": 202
+    },
+    {
+     "op": "Add",
+     "ms": 12.28,
+     "share": 0.067,
+     "nodes": 87
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 7.6,
+     "share": 0.041,
+     "nodes": 77
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.26,
+     "share": 0.034,
+     "nodes": 30
+    },
+    {
+     "op": "Resize",
+     "ms": 3.8,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "Transpose",
+     "ms": 1.53,
+     "share": 0.008,
+     "nodes": 18
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.25,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "Split",
+     "ms": 0.4,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "QLinearMatMul",
+     "ms": 0.33,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.32,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.13,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_216",
+     "op": "QLinearConv",
+     "ms": 5.38
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_440",
+     "op": "QLinearConv",
+     "ms": 5.36
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_448",
+     "op": "QLinearConv",
+     "ms": 5.33
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_432",
+     "op": "QLinearConv",
+     "ms": 5.28
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_224",
+     "op": "QLinearConv",
+     "ms": 5.28
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_424",
+     "op": "QLinearConv",
+     "ms": 5.25
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_200",
+     "op": "QLinearConv",
+     "ms": 5.24
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_208",
+     "op": "QLinearConv",
+     "ms": 4.66
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_292",
+     "op": "QLinearConv",
+     "ms": 3.49
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_232",
+     "op": "QLinearConv",
+     "ms": 2.82
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.93
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_196",
+     "op": "QLinearConv",
+     "ms": 1.84
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_192",
+     "op": "QLinearConv",
+     "ms": 1.83
+    },
+    {
+     "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.77
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/point_conv/conv/Conv_token_300",
+     "op": "QLinearConv",
+     "ms": 1.51
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_fold_mixed_k32_nr.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 182.7,
+   "kernel_total_ms": 181.0,
+   "integer_share": 0.359,
+   "convert_share": 0.172,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 64.92,
+     "share": 0.359,
+     "nodes": 45
+    },
+    {
+     "op": "Mul",
+     "ms": 36.11,
+     "share": 0.2,
+     "nodes": 217
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 27.11,
+     "share": 0.15,
+     "nodes": 148
+    },
+    {
+     "op": "Add",
+     "ms": 11.7,
+     "share": 0.065,
+     "nodes": 77
+    },
+    {
+     "op": "Conv",
+     "ms": 8.93,
+     "share": 0.049,
+     "nodes": 12
+    },
+    {
+     "op": "FusedConv",
+     "ms": 8.78,
+     "share": 0.049,
+     "nodes": 10
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.24,
+     "share": 0.034,
+     "nodes": 30
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 3.95,
+     "share": 0.022,
+     "nodes": 45
+    },
+    {
+     "op": "Transpose",
+     "ms": 3.76,
+     "share": 0.021,
+     "nodes": 49
+    },
+    {
+     "op": "Resize",
+     "ms": 3.71,
+     "share": 0.02,
+     "nodes": 3
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 2.64,
+     "share": 0.015,
+     "nodes": 2
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.25,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.43,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Split",
+     "ms": 0.37,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.28,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.27,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Relu",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Div",
+     "ms": 0.12,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sub",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_288",
+     "op": "QLinearConv",
+     "ms": 5.35
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_292",
+     "op": "QLinearConv",
+     "ms": 5.34
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_144",
+     "op": "QLinearConv",
+     "ms": 5.31
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_280",
+     "op": "QLinearConv",
+     "ms": 5.24
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_152",
+     "op": "QLinearConv",
+     "ms": 5.21
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_128",
+     "op": "QLinearConv",
+     "ms": 5.09
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_276",
+     "op": "QLinearConv",
+     "ms": 5.09
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_136",
+     "op": "QLinearConv",
+     "ms": 4.57
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_180",
+     "op": "QLinearConv",
+     "ms": 3.39
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_160",
+     "op": "QLinearConv",
+     "ms": 2.85
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.59
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.31
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_120",
+     "op": "NhwcFusedConv",
+     "ms": 2.07
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.87
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_124",
+     "op": "QLinearConv",
+     "ms": 1.77
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k32_nr.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 178.4,
+   "kernel_total_ms": 175.9,
+   "integer_share": 0.37,
+   "convert_share": 0.166,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 64.67,
+     "share": 0.368,
+     "nodes": 45
+    },
+    {
+     "op": "Mul",
+     "ms": 34.07,
+     "share": 0.194,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 26.1,
+     "share": 0.148,
+     "nodes": 140
+    },
+    {
+     "op": "Add",
+     "ms": 11.13,
+     "share": 0.063,
+     "nodes": 70
+    },
+    {
+     "op": "Conv",
+     "ms": 8.8,
+     "share": 0.05,
+     "nodes": 12
+    },
+    {
+     "op": "FusedConv",
+     "ms": 8.67,
+     "share": 0.049,
+     "nodes": 10
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.13,
+     "share": 0.035,
+     "nodes": 30
+    },
+    {
+     "op": "Resize",
+     "ms": 3.62,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "Transpose",
+     "ms": 3.59,
+     "share": 0.02,
+     "nodes": 48
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 3.14,
+     "share": 0.018,
+     "nodes": 27
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 2.58,
+     "share": 0.015,
+     "nodes": 2
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.24,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.41,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 0.41,
+     "share": 0.002,
+     "nodes": 7
+    },
+    {
+     "op": "Split",
+     "ms": 0.33,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.28,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.23,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Relu",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.12,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_279",
+     "op": "QLinearConv",
+     "ms": 5.35
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_283",
+     "op": "QLinearConv",
+     "ms": 5.33
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_143",
+     "op": "QLinearConv",
+     "ms": 5.3
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_271",
+     "op": "QLinearConv",
+     "ms": 5.28
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_150",
+     "op": "QLinearConv",
+     "ms": 5.21
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_267",
+     "op": "QLinearConv",
+     "ms": 5.17
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_128",
+     "op": "QLinearConv",
+     "ms": 5.03
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_135",
+     "op": "QLinearConv",
+     "ms": 4.61
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_178",
+     "op": "QLinearConv",
+     "ms": 3.3
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_158",
+     "op": "QLinearConv",
+     "ms": 2.82
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.57
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.25
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_120",
+     "op": "NhwcFusedConv",
+     "ms": 2.01
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.85
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_124",
+     "op": "QLinearConv",
+     "ms": 1.77
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 179.7,
+   "kernel_total_ms": 177.7,
+   "integer_share": 0.392,
+   "convert_share": 0.171,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 69.02,
+     "share": 0.388,
+     "nodes": 49
+    },
+    {
+     "op": "Mul",
+     "ms": 34.66,
+     "share": 0.195,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 27.06,
+     "share": 0.152,
+     "nodes": 139
+    },
+    {
+     "op": "Add",
+     "ms": 10.93,
+     "share": 0.062,
+     "nodes": 69
+    },
+    {
+     "op": "Conv",
+     "ms": 7.78,
+     "share": 0.044,
+     "nodes": 11
+    },
+    {
+     "op": "FusedConv",
+     "ms": 6.82,
+     "share": 0.038,
+     "nodes": 8
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.21,
+     "share": 0.035,
+     "nodes": 30
+    },
+    {
+     "op": "Transpose",
+     "ms": 3.83,
+     "share": 0.022,
+     "nodes": 51
+    },
+    {
+     "op": "Resize",
+     "ms": 3.69,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 3.36,
+     "share": 0.019,
+     "nodes": 28
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.23,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 0.73,
+     "share": 0.004,
+     "nodes": 10
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 0.57,
+     "share": 0.003,
+     "nodes": 1
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.46,
+     "share": 0.003,
+     "nodes": 4
+    },
+    {
+     "op": "Split",
+     "ms": 0.34,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.29,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.23,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Relu",
+     "ms": 0.16,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.15,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.12,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.04,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_149",
+     "op": "QLinearConv",
+     "ms": 5.33
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_300",
+     "op": "QLinearConv",
+     "ms": 5.3
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_292",
+     "op": "QLinearConv",
+     "ms": 5.29
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_280",
+     "op": "QLinearConv",
+     "ms": 5.22
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_284",
+     "op": "QLinearConv",
+     "ms": 5.21
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_156",
+     "op": "QLinearConv",
+     "ms": 5.19
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_134",
+     "op": "QLinearConv",
+     "ms": 5.16
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_141",
+     "op": "QLinearConv",
+     "ms": 4.55
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_187",
+     "op": "QLinearConv",
+     "ms": 3.35
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_164",
+     "op": "QLinearConv",
+     "ms": 2.81
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.68
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.31
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.87
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_130",
+     "op": "QLinearConv",
+     "ms": 1.82
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_126",
+     "op": "QLinearConv",
+     "ms": 1.8
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_a16_k28_nr.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 197.7,
+   "kernel_total_ms": 195.0,
+   "integer_share": 0.355,
+   "convert_share": 0.238,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 68.53,
+     "share": 0.351,
+     "nodes": 49
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 38.22,
+     "share": 0.196,
+     "nodes": 269
+    },
+    {
+     "op": "Mul",
+     "ms": 35.94,
+     "share": 0.184,
+     "nodes": 182
+    },
+    {
+     "op": "Conv",
+     "ms": 14.03,
+     "share": 0.072,
+     "nodes": 19
+    },
+    {
+     "op": "Add",
+     "ms": 11.31,
+     "share": 0.058,
+     "nodes": 77
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 8.23,
+     "share": 0.042,
+     "nodes": 89
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.15,
+     "share": 0.032,
+     "nodes": 30
+    },
+    {
+     "op": "Transpose",
+     "ms": 4.83,
+     "share": 0.025,
+     "nodes": 55
+    },
+    {
+     "op": "Resize",
+     "ms": 3.62,
+     "share": 0.019,
+     "nodes": 3
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.21,
+     "share": 0.006,
+     "nodes": 2
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 0.72,
+     "share": 0.004,
+     "nodes": 10
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.7,
+     "share": 0.004,
+     "nodes": 8
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 0.57,
+     "share": 0.003,
+     "nodes": 1
+    },
+    {
+     "op": "Split",
+     "ms": 0.33,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "Concat",
+     "ms": 0.24,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Pad",
+     "ms": 0.16,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.13,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_366",
+     "op": "QLinearConv",
+     "ms": 5.32
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_358",
+     "op": "QLinearConv",
+     "ms": 5.3
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_215",
+     "op": "QLinearConv",
+     "ms": 5.27
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_222",
+     "op": "QLinearConv",
+     "ms": 5.2
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_350",
+     "op": "QLinearConv",
+     "ms": 5.18
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_346",
+     "op": "QLinearConv",
+     "ms": 5.07
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_200",
+     "op": "QLinearConv",
+     "ms": 5.07
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_207",
+     "op": "QLinearConv",
+     "ms": 4.53
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_253",
+     "op": "QLinearConv",
+     "ms": 3.38
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_230",
+     "op": "QLinearConv",
+     "ms": 2.79
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.56
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.24
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.85
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_196",
+     "op": "QLinearConv",
+     "ms": 1.8
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_192",
+     "op": "QLinearConv",
+     "ms": 1.79
+    }
+   ]
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_rescan_k24_nr.onnx",
+   "profile": "phone-4t-opt_all-v1",
+   "runs": 20,
+   "run_median_ms": 177.1,
+   "kernel_total_ms": 177.5,
+   "integer_share": 0.404,
+   "convert_share": 0.166,
+   "by_op_type": [
+    {
+     "op": "QLinearConv",
+     "ms": 70.82,
+     "share": 0.399,
+     "nodes": 53
+    },
+    {
+     "op": "Mul",
+     "ms": 35.12,
+     "share": 0.198,
+     "nodes": 182
+    },
+    {
+     "op": "DequantizeLinear",
+     "ms": 25.9,
+     "share": 0.146,
+     "nodes": 123
+    },
+    {
+     "op": "Add",
+     "ms": 11.34,
+     "share": 0.064,
+     "nodes": 69
+    },
+    {
+     "op": "Conv",
+     "ms": 7.92,
+     "share": 0.045,
+     "nodes": 11
+    },
+    {
+     "op": "Tanh",
+     "ms": 6.43,
+     "share": 0.036,
+     "nodes": 30
+    },
+    {
+     "op": "Resize",
+     "ms": 3.79,
+     "share": 0.021,
+     "nodes": 3
+    },
+    {
+     "op": "QuantizeLinear",
+     "ms": 3.56,
+     "share": 0.02,
+     "nodes": 26
+    },
+    {
+     "op": "Transpose",
+     "ms": 3.36,
+     "share": 0.019,
+     "nodes": 49
+    },
+    {
+     "op": "FusedConv",
+     "ms": 2.69,
+     "share": 0.015,
+     "nodes": 3
+    },
+    {
+     "op": "NhwcFusedConv",
+     "ms": 2.58,
+     "share": 0.015,
+     "nodes": 2
+    },
+    {
+     "op": "ReduceMean",
+     "ms": 1.24,
+     "share": 0.007,
+     "nodes": 2
+    },
+    {
+     "op": "QLinearAdd",
+     "ms": 0.86,
+     "share": 0.005,
+     "nodes": 15
+    },
+    {
+     "op": "FusedMatMul",
+     "ms": 0.51,
+     "share": 0.003,
+     "nodes": 4
+    },
+    {
+     "op": "Split",
+     "ms": 0.34,
+     "share": 0.002,
+     "nodes": 8
+    },
+    {
+     "op": "MatMul",
+     "ms": 0.29,
+     "share": 0.002,
+     "nodes": 4
+    },
+    {
+     "op": "Concat",
+     "ms": 0.24,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Relu",
+     "ms": 0.16,
+     "share": 0.001,
+     "nodes": 8
+    },
+    {
+     "op": "Pad",
+     "ms": 0.16,
+     "share": 0.001,
+     "nodes": 4
+    },
+    {
+     "op": "Div",
+     "ms": 0.13,
+     "share": 0.001,
+     "nodes": 5
+    },
+    {
+     "op": "Sub",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 1
+    },
+    {
+     "op": "Reshape",
+     "ms": 0.05,
+     "share": 0.0,
+     "nodes": 8
+    },
+    {
+     "op": "Sqrt",
+     "ms": 0.01,
+     "share": 0.0,
+     "nodes": 1
+    }
+   ],
+   "top_nodes": [
+    {
+     "node": "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv_token_143",
+     "op": "QLinearConv",
+     "ms": 5.29
+    },
+    {
+     "node": "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv_token_302",
+     "op": "QLinearConv",
+     "ms": 5.25
+    },
+    {
+     "node": "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv_token_318",
+     "op": "QLinearConv",
+     "ms": 5.24
+    },
+    {
+     "node": "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv_token_310",
+     "op": "QLinearConv",
+     "ms": 5.22
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv_token_128",
+     "op": "QLinearConv",
+     "ms": 5.19
+    },
+    {
+     "node": "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv_token_294",
+     "op": "QLinearConv",
+     "ms": 5.12
+    },
+    {
+     "node": "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv_token_150",
+     "op": "QLinearConv",
+     "ms": 5.06
+    },
+    {
+     "node": "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv_token_135",
+     "op": "QLinearConv",
+     "ms": 4.78
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv_token_193",
+     "op": "QLinearConv",
+     "ms": 3.45
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv_token_158",
+     "op": "QLinearConv",
+     "ms": 2.83
+    },
+    {
+     "node": "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.79
+    },
+    {
+     "node": "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+     "op": "Conv",
+     "ms": 2.36
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv_token_120",
+     "op": "NhwcFusedConv",
+     "ms": 2.02
+    },
+    {
+     "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+     "op": "Resize",
+     "ms": 1.93
+    },
+    {
+     "node": "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv_token_124",
+     "op": "QLinearConv",
+     "ms": 1.8
+    }
+   ]
+  }
+ ],
+ "thread_sweep": [
+  {
+   "encoder": "l0_encoder.fp32_static.onnx",
+   "threads": 1,
+   "median_ms": 302.4
+  },
+  {
+   "encoder": "l0_encoder.fp32_graphopt_offline.onnx",
+   "threads": 1,
+   "median_ms": 244.0
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic.onnx",
+   "threads": 1,
+   "median_ms": 397.9
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic_convonly.onnx",
+   "threads": 1,
+   "median_ms": 397.0
+  },
+  {
+   "encoder": "l0_encoder.int8_static_minmax.onnx",
+   "threads": 1,
+   "median_ms": 280.3
+  },
+  {
+   "encoder": "l0_encoder.int8_static_entropy.onnx",
+   "threads": 1,
+   "median_ms": 280.3
+  },
+  {
+   "encoder": "l0_encoder.int8_static_percentile.onnx",
+   "threads": 1,
+   "median_ms": 280.7
+  },
+  {
+   "encoder": "l0_encoder.w8a16_percentile_aclip_bc.onnx",
+   "threads": 1,
+   "median_ms": 313.1
+  },
+  {
+   "encoder": "l0_encoder.w8a8_percentile_aclip_bc.onnx",
+   "threads": 1,
+   "median_ms": 296.6
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32.onnx",
+   "threads": 1,
+   "median_ms": 331.7
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32_nr.onnx",
+   "threads": 1,
+   "median_ms": 284.7
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k28_nr.onnx",
+   "threads": 1,
+   "median_ms": 288.8
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq.onnx",
+   "threads": 1,
+   "median_ms": 295.0
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_fold_mixed_k32_nr.onnx",
+   "threads": 1,
+   "median_ms": 285.1
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k32_nr.onnx",
+   "threads": 1,
+   "median_ms": 280.2
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+   "threads": 1,
+   "median_ms": 287.3
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_a16_k28_nr.onnx",
+   "threads": 1,
+   "median_ms": 312.6
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_rescan_k24_nr.onnx",
+   "threads": 1,
+   "median_ms": 291.6
+  },
+  {
+   "encoder": "l0_encoder.fp32_static.onnx",
+   "threads": 2,
+   "median_ms": 275.8
+  },
+  {
+   "encoder": "l0_encoder.fp32_graphopt_offline.onnx",
+   "threads": 2,
+   "median_ms": 256.9
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic.onnx",
+   "threads": 2,
+   "median_ms": 309.0
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic_convonly.onnx",
+   "threads": 2,
+   "median_ms": 308.3
+  },
+  {
+   "encoder": "l0_encoder.int8_static_minmax.onnx",
+   "threads": 2,
+   "median_ms": 211.9
+  },
+  {
+   "encoder": "l0_encoder.int8_static_entropy.onnx",
+   "threads": 2,
+   "median_ms": 209.7
+  },
+  {
+   "encoder": "l0_encoder.int8_static_percentile.onnx",
+   "threads": 2,
+   "median_ms": 214.2
+  },
+  {
+   "encoder": "l0_encoder.w8a16_percentile_aclip_bc.onnx",
+   "threads": 2,
+   "median_ms": 340.2
+  },
+  {
+   "encoder": "l0_encoder.w8a8_percentile_aclip_bc.onnx",
+   "threads": 2,
+   "median_ms": 232.2
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32.onnx",
+   "threads": 2,
+   "median_ms": 247.8
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32_nr.onnx",
+   "threads": 2,
+   "median_ms": 217.2
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k28_nr.onnx",
+   "threads": 2,
+   "median_ms": 217.6
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq.onnx",
+   "threads": 2,
+   "median_ms": 245.7
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_fold_mixed_k32_nr.onnx",
+   "threads": 2,
+   "median_ms": 222.0
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k32_nr.onnx",
+   "threads": 2,
+   "median_ms": 215.4
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+   "threads": 2,
+   "median_ms": 217.5
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_a16_k28_nr.onnx",
+   "threads": 2,
+   "median_ms": 235.8
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_rescan_k24_nr.onnx",
+   "threads": 2,
+   "median_ms": 215.4
+  },
+  {
+   "encoder": "l0_encoder.fp32_static.onnx",
+   "threads": 4,
+   "median_ms": 247.8
+  },
+  {
+   "encoder": "l0_encoder.fp32_graphopt_offline.onnx",
+   "threads": 4,
+   "median_ms": 253.0
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic.onnx",
+   "threads": 4,
+   "median_ms": 317.0
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic_convonly.onnx",
+   "threads": 4,
+   "median_ms": 313.8
+  },
+  {
+   "encoder": "l0_encoder.int8_static_minmax.onnx",
+   "threads": 4,
+   "median_ms": 183.2
+  },
+  {
+   "encoder": "l0_encoder.int8_static_entropy.onnx",
+   "threads": 4,
+   "median_ms": 181.3
+  },
+  {
+   "encoder": "l0_encoder.int8_static_percentile.onnx",
+   "threads": 4,
+   "median_ms": 186.5
+  },
+  {
+   "encoder": "l0_encoder.w8a16_percentile_aclip_bc.onnx",
+   "threads": 4,
+   "median_ms": 360.1
+  },
+  {
+   "encoder": "l0_encoder.w8a8_percentile_aclip_bc.onnx",
+   "threads": 4,
+   "median_ms": 182.4
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32.onnx",
+   "threads": 4,
+   "median_ms": 209.7
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32_nr.onnx",
+   "threads": 4,
+   "median_ms": 178.4
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k28_nr.onnx",
+   "threads": 4,
+   "median_ms": 179.0
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq.onnx",
+   "threads": 4,
+   "median_ms": 184.9
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_fold_mixed_k32_nr.onnx",
+   "threads": 4,
+   "median_ms": 181.2
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k32_nr.onnx",
+   "threads": 4,
+   "median_ms": 176.4
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+   "threads": 4,
+   "median_ms": 177.8
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_a16_k28_nr.onnx",
+   "threads": 4,
+   "median_ms": 197.7
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_rescan_k24_nr.onnx",
+   "threads": 4,
+   "median_ms": 181.4
+  },
+  {
+   "encoder": "l0_encoder.fp32_static.onnx",
+   "threads": 8,
+   "median_ms": 279.1
+  },
+  {
+   "encoder": "l0_encoder.fp32_graphopt_offline.onnx",
+   "threads": 8,
+   "median_ms": 281.4
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic.onnx",
+   "threads": 8,
+   "median_ms": 312.9
+  },
+  {
+   "encoder": "l0_encoder.int8_dynamic_convonly.onnx",
+   "threads": 8,
+   "median_ms": 308.1
+  },
+  {
+   "encoder": "l0_encoder.int8_static_minmax.onnx",
+   "threads": 8,
+   "median_ms": 163.0
+  },
+  {
+   "encoder": "l0_encoder.int8_static_entropy.onnx",
+   "threads": 8,
+   "median_ms": 164.0
+  },
+  {
+   "encoder": "l0_encoder.int8_static_percentile.onnx",
+   "threads": 8,
+   "median_ms": 163.5
+  },
+  {
+   "encoder": "l0_encoder.w8a16_percentile_aclip_bc.onnx",
+   "threads": 8,
+   "median_ms": 350.5
+  },
+  {
+   "encoder": "l0_encoder.w8a8_percentile_aclip_bc.onnx",
+   "threads": 8,
+   "median_ms": 200.8
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32.onnx",
+   "threads": 8,
+   "median_ms": 316.6
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k32_nr.onnx",
+   "threads": 8,
+   "median_ms": 183.2
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_mixed_k28_nr.onnx",
+   "threads": 8,
+   "median_ms": 166.0
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq.onnx",
+   "threads": 8,
+   "median_ms": 175.2
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_fold_mixed_k32_nr.onnx",
+   "threads": 8,
+   "median_ms": 172.5
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k32_nr.onnx",
+   "threads": 8,
+   "median_ms": 169.5
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+   "threads": 8,
+   "median_ms": 168.2
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_a16_k28_nr.onnx",
+   "threads": 8,
+   "median_ms": 193.4
+  },
+  {
+   "encoder": "l0_encoder.w8a8_bc_sq_foldonly_rescan_k24_nr.onnx",
+   "threads": 8,
+   "median_ms": 166.8
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[
+ {
+  "model": "evit-sam-l0",
+  "variant": "w8-fp16-bc-webgpu",
+  "encoder": "demo/web/models/l0_encoder.w8_fp16_bc_webgpu.onnx",
+  "decoder": "models/l0_decoder.fp32_4mask.onnx",
+  "ep": "webgpu"
+ }
+]

@@ -1,0 +1,58 @@
+[project]
+name = "phone-ready-sam"
+version = "0.1.0"
+description = "Compressing EfficientViT-SAM for phone CPUs and GPUs with ONNX Runtime"
+readme = "README.md"
+# Colab's kernel version. Don't raise it until Colab does.
+requires-python = "==3.13.*"
+dependencies = [
+    # "==" pins match Colab's preinstalled versions, so pip never swaps a loaded package.
+    "huggingface-hub==1.33.0",
+    "matplotlib==3.10.0",
+    "numpy==2.4.6",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pandas==2.2.3",
+    "pillow==11.3.0",
+    "psutil==5.9.5",
+    "pycocotools>=2.0.11",
+    "sympy>=1.14.0",
+    "tqdm==4.67.3",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+    "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+]
+torch = [
+    "omegaconf>=2.4.0",
+    "onnxsim>=0.8.1",
+    "segment-anything",
+    "timm>=1.0.31",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+]
+
+[tool.uv]
+# Transitive packages that Colab preinstalls.
+constraint-dependencies = [
+    "certifi==2026.10.23",
+    "fsspec==2025.12.0",
+    "protobuf==6.33.6",
+    "python-dateutil==2.9.0.post0",
+    "pytz==2025.2",
+    "pyyaml==6.0.3",
+]
+
+[tool.black]
+target-version = ["py313"]
+
+[tool.uv.sources]
+segment-anything = { git = "https://github.com/facebookresearch/segment-anything.git" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,738 @@
+{
+ "source": "w8a8-percentile-aclip-bc",
+ "n_images": 8,
+ "n_objects": 43,
+ "split": "repro",
+ "single": {
+  "/enc/backbone/stages.0/op_list.0/conv/Conv": {
+   "box": 0.9774514607595409,
+   "point": 0.8898897535517726,
+   "mean": 0.9336706071556568,
+   "damage": 0.06632939284434325,
+   "mac_share": 0.00162827161982873
+  },
+  "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv": {
+   "box": 0.9839460756709908,
+   "point": 0.9727663657495367,
+   "mean": 0.9783562207102637,
+   "damage": 0.021643779289736265,
+   "mac_share": 0.01736823061150645
+  },
+  "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv": {
+   "box": 0.9900875396403722,
+   "point": 0.9889055398528214,
+   "mean": 0.9894965397465968,
+   "damage": 0.010503460253403207,
+   "mac_share": 0.01736823061150645
+  },
+  "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv": {
+   "box": 0.9892026073839186,
+   "point": 0.9823868698839742,
+   "mean": 0.9857947386339464,
+   "damage": 0.014205261366053601,
+   "mac_share": 0.0694729224460258
+  },
+  "/enc/backbone/stages.1/op_list.0/main/point_conv/conv/Conv": {
+   "box": 0.9923465069293632,
+   "point": 0.982744662347272,
+   "mean": 0.9875455846383177,
+   "damage": 0.012454415361682347,
+   "mac_share": 0.015438427210227958
+  },
+  "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv": {
+   "box": 0.990579116827742,
+   "point": 0.9790885441205768,
+   "mean": 0.9848338304741594,
+   "damage": 0.0151661695258406,
+   "mac_share": 0.0694729224460258
+  },
+  "/enc/backbone/stages.1/op_list.1/main/point_conv/conv/Conv": {
+   "box": 0.9900374841158626,
+   "point": 0.9885623387667104,
+   "mean": 0.9892999114412865,
+   "damage": 0.010700088558713516,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv": {
+   "box": 0.9897842683275957,
+   "point": 0.9811912598737063,
+   "mean": 0.985487764100651,
+   "damage": 0.014512235899349024,
+   "mac_share": 0.0694729224460258
+  },
+  "/enc/backbone/stages.2/op_list.0/main/point_conv/conv/Conv": {
+   "box": 0.9917041998421204,
+   "point": 0.9704084914948351,
+   "mean": 0.9810563456684778,
+   "damage": 0.01894365433152223,
+   "mac_share": 0.015438427210227958
+  },
+  "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv": {
+   "box": 0.9916102258441812,
+   "point": 0.9821871115795644,
+   "mean": 0.9868986687118728,
+   "damage": 0.013101331288127183,
+   "mac_share": 0.0694729224460258
+  },
+  "/enc/backbone/stages.2/op_list.1/main/point_conv/conv/Conv": {
+   "box": 0.99164858984205,
+   "point": 0.981771491301953,
+   "mean": 0.9867100405720015,
+   "damage": 0.013289959427998488,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/neck/input_ops.2/op_list.0/conv/Conv": {
+   "box": 0.9902222794648219,
+   "point": 0.989636775505728,
+   "mean": 0.989929527485275,
+   "damage": 0.010070472514725037,
+   "mac_share": 0.0038596068025569894
+  },
+  "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv": {
+   "box": 0.9922436813177689,
+   "point": 0.9894284252599972,
+   "mean": 0.990836053288883,
+   "damage": 0.009163946711116977,
+   "mac_share": 0.030876854420455915
+  },
+  "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv": {
+   "box": 0.9850326914901871,
+   "point": 0.9674693608583896,
+   "mean": 0.9762510261742884,
+   "damage": 0.023748973825711617,
+   "mac_share": 0.0005427572066095766
+  },
+  "/enc/backbone/stages.3/op_list.0/main/point_conv/conv/Conv": {
+   "box": 0.9863720112324205,
+   "point": 0.9740759982593578,
+   "mean": 0.9802240047458891,
+   "damage": 0.01977599525411089,
+   "mac_share": 0.015438427210227958
+  },
+  "/enc/backbone/stages.3/op_list.1/main/inverted_conv/conv/Conv": {
+   "box": 0.9900897393319866,
+   "point": 0.9893634867596792,
+   "mean": 0.9897266130458329,
+   "damage": 0.01027338695416713,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/backbone/stages.3/op_list.1/main/depth_conv/conv/Conv": {
+   "box": 0.9828035385951944,
+   "point": 0.906818627434316,
+   "mean": 0.9448110830147551,
+   "damage": 0.05518891698524486,
+   "mac_share": 0.0002713786033047883
+  },
+  "/enc/backbone/stages.3/op_list.1/main/point_conv/conv/Conv": {
+   "box": 0.9317176471626882,
+   "point": 0.8214554769356567,
+   "mean": 0.8765865620491724,
+   "damage": 0.1234134379508276,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/backbone/stages.3/op_list.2/main/inverted_conv/conv/Conv": {
+   "box": 0.9899477626520521,
+   "point": 0.9894661778664947,
+   "mean": 0.9897069702592733,
+   "damage": 0.010293029740726656,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/backbone/stages.3/op_list.2/main/depth_conv/conv/Conv": {
+   "box": 0.9829151915410769,
+   "point": 0.8985119409821813,
+   "mean": 0.940713566261629,
+   "damage": 0.05928643373837095,
+   "mac_share": 0.0002713786033047883
+  },
+  "/enc/backbone/stages.3/op_list.2/main/point_conv/conv/Conv": {
+   "box": 0.8704622075556814,
+   "point": 0.654061702649194,
+   "mean": 0.7622619551024377,
+   "damage": 0.23773804489756234,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/backbone/stages.3/op_list.3/main/inverted_conv/conv/Conv": {
+   "box": 0.9901217927292042,
+   "point": 0.9824060734867021,
+   "mean": 0.9862639331079531,
+   "damage": 0.013736066892046872,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/backbone/stages.3/op_list.3/main/depth_conv/conv/Conv": {
+   "box": 0.9865575103888224,
+   "point": 0.9410091826497802,
+   "mean": 0.9637833465193013,
+   "damage": 0.03621665348069869,
+   "mac_share": 0.0002713786033047883
+  },
+  "/enc/backbone/stages.3/op_list.3/main/point_conv/conv/Conv": {
+   "box": 0.9697494405117664,
+   "point": 0.9233361941968276,
+   "mean": 0.9465428173542969,
+   "damage": 0.053457182645703094,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/backbone/stages.3/op_list.4/main/inverted_conv/conv/Conv": {
+   "box": 0.9901398848719293,
+   "point": 0.989168520408301,
+   "mean": 0.9896542026401152,
+   "damage": 0.010345797359884834,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/backbone/stages.3/op_list.4/main/depth_conv/conv/Conv": {
+   "box": 0.9734045723061802,
+   "point": 0.9380589572332769,
+   "mean": 0.9557317647697285,
+   "damage": 0.04426823523027146,
+   "mac_share": 0.0002713786033047883
+  },
+  "/enc/backbone/stages.3/op_list.4/main/point_conv/conv/Conv": {
+   "box": 0.9828238589953379,
+   "point": 0.9330342816676983,
+   "mean": 0.9579290703315181,
+   "damage": 0.042070929668481916,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/neck/input_ops.1/op_list.0/conv/Conv": {
+   "box": 0.9905519997986494,
+   "point": 0.9823864435959703,
+   "mean": 0.9864692216973099,
+   "damage": 0.013530778302690116,
+   "mac_share": 0.0019298034012784947
+  },
+  "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv": {
+   "box": 0.9896195370800768,
+   "point": 0.9892375993122295,
+   "mean": 0.9894285681961532,
+   "damage": 0.010571431803846787,
+   "mac_share": 0.04631528163068387
+  },
+  "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv": {
+   "box": 0.9878722603970943,
+   "point": 0.9645790941954484,
+   "mean": 0.9762256772962714,
+   "damage": 0.02377432270372859,
+   "mac_share": 0.0004070679049571825
+  },
+  "/enc/backbone/stages.4/op_list.0/main/point_conv/conv/Conv": {
+   "box": 0.9882481301947593,
+   "point": 0.9854236275705665,
+   "mean": 0.9868358788826629,
+   "damage": 0.013164121117337113,
+   "mac_share": 0.023157640815341936
+  },
+  "/enc/backbone/stages.4/op_list.1/context_module/main/qkv/conv/Conv": {
+   "box": 0.9922475155346998,
+   "point": 0.9887456560345459,
+   "mean": 0.9904965857846229,
+   "damage": 0.009503414215377148,
+   "mac_share": 0.005789410203835484
+  },
+  "/enc/backbone/stages.4/op_list.1/context_module/main/aggreg.0/aggreg.0.0/Conv": {
+   "box": 0.9923355337908322,
+   "point": 0.98879049304745,
+   "mean": 0.9905630134191411,
+   "damage": 0.009436986580858897,
+   "mac_share": 0.0002826860451091545
+  },
+  "/enc/backbone/stages.4/op_list.1/context_module/main/aggreg.0/aggreg.0.1/Conv": {
+   "box": 0.9882826130297083,
+   "point": 0.9872829712308997,
+   "mean": 0.987782792130304,
+   "damage": 0.012217207869696045,
+   "mac_share": 0.00036183813773971776
+  },
+  "/enc/backbone/stages.4/op_list.1/context_module/main/MatMul": {
+   "box": 0.9815587233091295,
+   "point": 0.9392173496524177,
+   "mean": 0.9603880364807735,
+   "damage": 0.03961196351922647,
+   "mac_share": 0.00024876371969605594
+  },
+  "/enc/backbone/stages.4/op_list.1/context_module/main/MatMul_1": {
+   "box": 0.9804023305115829,
+   "point": 0.9320726995824906,
+   "mean": 0.9562375150470368,
+   "damage": 0.0437624849529632,
+   "mac_share": 0.00024876371969605594
+  },
+  "/enc/backbone/stages.4/op_list.1/context_module/main/proj/conv/Conv": {
+   "box": 0.9900865172352948,
+   "point": 0.9889359649839619,
+   "mean": 0.9895112411096283,
+   "damage": 0.010488758890371708,
+   "mac_share": 0.0038596068025569894
+  },
+  "/enc/backbone/stages.4/op_list.1/local_module/main/inverted_conv/conv/Conv": {
+   "box": 0.989798594098812,
+   "point": 0.9877370835987034,
+   "mean": 0.9887678388487577,
+   "damage": 0.01123216115124226,
+   "mac_share": 0.011578820407670968
+  },
+  "/enc/backbone/stages.4/op_list.1/local_module/main/depth_conv/conv/Conv": {
+   "box": 0.9655472196640331,
+   "point": 0.9348283254130788,
+   "mean": 0.9501877725385559,
+   "damage": 0.04981222746144409,
+   "mac_share": 0.00020353395247859124
+  },
+  "/enc/backbone/stages.4/op_list.1/local_module/main/point_conv/conv/Conv": {
+   "box": 0.9549479107535173,
+   "point": 0.8375066707429062,
+   "mean": 0.8962272907482117,
+   "damage": 0.10377270925178828,
+   "mac_share": 0.011578820407670968
+  },
+  "/enc/backbone/stages.4/op_list.2/context_module/main/qkv/conv/Conv": {
+   "box": 0.9902483590655122,
+   "point": 0.9891269824684771,
+   "mean": 0.9896876707669946,
+   "damage": 0.010312329233005402,
+   "mac_share": 0.005789410203835484
+  },
+  "/enc/backbone/stages.4/op_list.2/context_module/main/aggreg.0/aggreg.0.0/Conv": {
+   "box": 0.990144354891768,
+   "point": 0.9889861097290457,
+   "mean": 0.9895652323104068,
+   "damage": 0.010434767689593172,
+   "mac_share": 0.0002826860451091545
+  },
+  "/enc/backbone/stages.4/op_list.2/context_module/main/aggreg.0/aggreg.0.1/Conv": {
+   "box": 0.9920092946644589,
+   "point": 0.9861737892875486,
+   "mean": 0.9890915419760038,
+   "damage": 0.010908458023996204,
+   "mac_share": 0.00036183813773971776
+  },
+  "/enc/backbone/stages.4/op_list.2/context_module/main/MatMul": {
+   "box": 0.9878882646258176,
+   "point": 0.9194325628298767,
+   "mean": 0.9536604137278472,
+   "damage": 0.046339586272152844,
+   "mac_share": 0.00024876371969605594
+  },
+  "/enc/backbone/stages.4/op_list.2/context_module/main/MatMul_1": {
+   "box": 0.9875471203136432,
+   "point": 0.9329731292477095,
+   "mean": 0.9602601247806763,
+   "damage": 0.03973987521932365,
+   "mac_share": 0.00024876371969605594
+  },
+  "/enc/backbone/stages.4/op_list.2/context_module/main/proj/conv/Conv": {
+   "box": 0.9903686317959948,
+   "point": 0.9867895562264222,
+   "mean": 0.9885790940112085,
+   "damage": 0.01142090598879153,
+   "mac_share": 0.0038596068025569894
+  },
+  "/enc/backbone/stages.4/op_list.2/local_module/main/inverted_conv/conv/Conv": {
+   "box": 0.9896103789585093,
+   "point": 0.9859958578757649,
+   "mean": 0.9878031184171372,
+   "damage": 0.012196881582862806,
+   "mac_share": 0.011578820407670968
+  },
+  "/enc/backbone/stages.4/op_list.2/local_module/main/depth_conv/conv/Conv": {
+   "box": 0.9762600979734342,
+   "point": 0.9399581774814056,
+   "mean": 0.9581091377274199,
+   "damage": 0.0418908622725801,
+   "mac_share": 0.00020353395247859124
+  },
+  "/enc/backbone/stages.4/op_list.2/local_module/main/point_conv/conv/Conv": {
+   "box": 0.961444378531934,
+   "point": 0.896131642079012,
+   "mean": 0.928788010305473,
+   "damage": 0.07121198969452702,
+   "mac_share": 0.011578820407670968
+  },
+  "/enc/backbone/stages.4/op_list.3/context_module/main/qkv/conv/Conv": {
+   "box": 0.9900222912534283,
+   "point": 0.9888810867643341,
+   "mean": 0.9894516890088811,
+   "damage": 0.010548310991118859,
+   "mac_share": 0.005789410203835484
+  },
+  "/enc/backbone/stages.4/op_list.3/context_module/main/aggreg.0/aggreg.0.0/Conv": {
+   "box": 0.9900406770650131,
+   "point": 0.9891797858908306,
+   "mean": 0.9896102314779218,
+   "damage": 0.01038976852207818,
+   "mac_share": 0.0002826860451091545
+  },
+  "/enc/backbone/stages.4/op_list.3/context_module/main/aggreg.0/aggreg.0.1/Conv": {
+   "box": 0.9899879146589283,
+   "point": 0.9888564571139685,
+   "mean": 0.9894221858864485,
+   "damage": 0.01057781411355152,
+   "mac_share": 0.00036183813773971776
+  },
+  "/enc/backbone/stages.4/op_list.3/context_module/main/MatMul": {
+   "box": 0.9888271649399848,
+   "point": 0.9366432310868011,
+   "mean": 0.9627351980133929,
+   "damage": 0.03726480198660709,
+   "mac_share": 0.00024876371969605594
+  },
+  "/enc/backbone/stages.4/op_list.3/context_module/main/MatMul_1": {
+   "box": 0.9880088014211791,
+   "point": 0.9345975473125022,
+   "mean": 0.9613031743668407,
+   "damage": 0.03869682563315935,
+   "mac_share": 0.00024876371969605594
+  },
+  "/enc/backbone/stages.4/op_list.3/context_module/main/proj/conv/Conv": {
+   "box": 0.9901458651429356,
+   "point": 0.9889123484584434,
+   "mean": 0.9895291068006895,
+   "damage": 0.010470893199310494,
+   "mac_share": 0.0038596068025569894
+  },
+  "/enc/backbone/stages.4/op_list.3/local_module/main/inverted_conv/conv/Conv": {
+   "box": 0.9917174181424604,
+   "point": 0.9875154844899121,
+   "mean": 0.9896164513161863,
+   "damage": 0.010383548683813748,
+   "mac_share": 0.011578820407670968
+  },
+  "/enc/backbone/stages.4/op_list.3/local_module/main/depth_conv/conv/Conv": {
+   "box": 0.9838576749335002,
+   "point": 0.9112666338888187,
+   "mean": 0.9475621544111594,
+   "damage": 0.05243784558884057,
+   "mac_share": 0.00020353395247859124
+  },
+  "/enc/backbone/stages.4/op_list.3/local_module/main/point_conv/conv/Conv": {
+   "box": 0.9841956451144871,
+   "point": 0.9754891842652321,
+   "mean": 0.9798424146898597,
+   "damage": 0.020157585310140336,
+   "mac_share": 0.011578820407670968
+  },
+  "/enc/backbone/stages.4/op_list.4/context_module/main/qkv/conv/Conv": {
+   "box": 0.9916826324070829,
+   "point": 0.9886803421048346,
+   "mean": 0.9901814872559587,
+   "damage": 0.00981851274404133,
+   "mac_share": 0.005789410203835484
+  },
+  "/enc/backbone/stages.4/op_list.4/context_module/main/aggreg.0/aggreg.0.0/Conv": {
+   "box": 0.9895338373880991,
+   "point": 0.9798024281300317,
+   "mean": 0.9846681327590654,
+   "damage": 0.015331867240934605,
+   "mac_share": 0.0002826860451091545
+  },
+  "/enc/backbone/stages.4/op_list.4/context_module/main/aggreg.0/aggreg.0.1/Conv": {
+   "box": 0.9886412793207834,
+   "point": 0.9798352390530759,
+   "mean": 0.9842382591869296,
+   "damage": 0.015761740813070357,
+   "mac_share": 0.00036183813773971776
+  },
+  "/enc/backbone/stages.4/op_list.4/context_module/main/MatMul": {
+   "box": 0.9864496167505841,
+   "point": 0.9422009885737175,
+   "mean": 0.9643253026621508,
+   "damage": 0.035674697337849226,
+   "mac_share": 0.00024876371969605594
+  },
+  "/enc/backbone/stages.4/op_list.4/context_module/main/MatMul_1": {
+   "box": 0.9323837865683103,
+   "point": 0.8807957611250988,
+   "mean": 0.9065897738467046,
+   "damage": 0.09341022615329542,
+   "mac_share": 0.00024876371969605594
+  },
+  "/enc/backbone/stages.4/op_list.4/context_module/main/proj/conv/Conv": {
+   "box": 0.992251202808689,
+   "point": 0.9884718225630087,
+   "mean": 0.9903615126858488,
+   "damage": 0.009638487314151178,
+   "mac_share": 0.0038596068025569894
+  },
+  "/enc/backbone/stages.4/op_list.4/local_module/main/inverted_conv/conv/Conv": {
+   "box": 0.9896742149036221,
+   "point": 0.9804474534646965,
+   "mean": 0.9850608341841594,
+   "damage": 0.01493916581584065,
+   "mac_share": 0.011578820407670968
+  },
+  "/enc/backbone/stages.4/op_list.4/local_module/main/depth_conv/conv/Conv": {
+   "box": 0.9817577831842872,
+   "point": 0.9451700978525749,
+   "mean": 0.9634639405184311,
+   "damage": 0.036536059481568905,
+   "mac_share": 0.00020353395247859124
+  },
+  "/enc/backbone/stages.4/op_list.4/local_module/main/point_conv/conv/Conv": {
+   "box": 0.9847207410874128,
+   "point": 0.9533104425285652,
+   "mean": 0.969015591807989,
+   "damage": 0.03098440819201098,
+   "mac_share": 0.011578820407670968
+  },
+  "/enc/neck/input_ops.0/op_list.0/conv/Conv": {
+   "box": 0.9883946527246305,
+   "point": 0.9536417271558502,
+   "mean": 0.9710181899402404,
+   "damage": 0.02898181005975964,
+   "mac_share": 0.0009649017006392474
+  },
+  "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv": {
+   "box": 0.986931432725002,
+   "point": 0.9793759137996378,
+   "mean": 0.9831536732623198,
+   "damage": 0.016846326737680162,
+   "mac_share": 0.0694729224460258
+  },
+  "/enc/neck/middle/op_list.0/main/point_conv/conv/Conv": {
+   "box": 0.985969223468001,
+   "point": 0.9660940783308408,
+   "mean": 0.9760316508994209,
+   "damage": 0.0239683491005791,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv": {
+   "box": 0.987078479975268,
+   "point": 0.9697724569802565,
+   "mean": 0.9784254684777622,
+   "damage": 0.02157453152223776,
+   "mac_share": 0.0694729224460258
+  },
+  "/enc/neck/middle/op_list.1/main/point_conv/conv/Conv": {
+   "box": 0.9889516652318804,
+   "point": 0.9793505367647464,
+   "mean": 0.9841511009983134,
+   "damage": 0.015848899001686623,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv": {
+   "box": 0.9903835279030648,
+   "point": 0.9777502500808866,
+   "mean": 0.9840668889919757,
+   "damage": 0.015933111008024303,
+   "mac_share": 0.0694729224460258
+  },
+  "/enc/neck/middle/op_list.2/main/point_conv/conv/Conv": {
+   "box": 0.9892026969340152,
+   "point": 0.9700181074640684,
+   "mean": 0.9796104021990417,
+   "damage": 0.02038959780095828,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv": {
+   "box": 0.990677931484142,
+   "point": 0.9613725379332332,
+   "mean": 0.9760252347086875,
+   "damage": 0.023974765291312483,
+   "mac_share": 0.0694729224460258
+  },
+  "/enc/neck/middle/op_list.3/main/point_conv/conv/Conv": {
+   "box": 0.9845071402257403,
+   "point": 0.982609024695762,
+   "mean": 0.983558082460751,
+   "damage": 0.01644191753924895,
+   "mac_share": 0.007719213605113979
+  },
+  "/enc/neck/output_ops.0/op_list.0/conv/Conv": {
+   "box": 0.9739500471870914,
+   "point": 0.9661795228995843,
+   "mean": 0.9700647850433379,
+   "damage": 0.02993521495666207,
+   "mac_share": 0.007719213605113979
+  }
+ },
+ "curve": [
+  {
+   "k": 0,
+   "size_mb": 30.72,
+   "fp32_mac_share": 0,
+   "box": 0.717,
+   "point": 0.344,
+   "mean": 0.5305
+  },
+  {
+   "k": 1,
+   "size_mb": 30.71,
+   "fp32_mac_share": 0.0077,
+   "box": 0.7963,
+   "point": 0.4158,
+   "mean": 0.6061
+  },
+  {
+   "k": 2,
+   "size_mb": 30.71,
+   "fp32_mac_share": 0.0154,
+   "box": 0.8127,
+   "point": 0.3716,
+   "mean": 0.5922
+  },
+  {
+   "k": 4,
+   "size_mb": 30.7,
+   "fp32_mac_share": 0.0273,
+   "box": 0.8294,
+   "point": 0.4965,
+   "mean": 0.6629
+  },
+  {
+   "k": 6,
+   "size_mb": 30.69,
+   "fp32_mac_share": 0.0405,
+   "box": 0.8333,
+   "point": 0.5062,
+   "mean": 0.6698
+  },
+  {
+   "k": 8,
+   "size_mb": 30.67,
+   "fp32_mac_share": 0.041,
+   "box": 0.8488,
+   "point": 0.6555,
+   "mean": 0.7522
+  },
+  {
+   "k": 12,
+   "size_mb": 30.61,
+   "fp32_mac_share": 0.0494,
+   "box": 0.9029,
+   "point": 0.6929,
+   "mean": 0.7979
+  },
+  {
+   "k": 16,
+   "size_mb": 30.57,
+   "fp32_mac_share": 0.0578,
+   "box": 0.9153,
+   "point": 0.7304,
+   "mean": 0.8229
+  },
+  {
+   "k": 24,
+   "size_mb": 30.51,
+   "fp32_mac_share": 0.0711,
+   "box": 0.949,
+   "point": 0.8329,
+   "mean": 0.891
+  },
+  {
+   "k": 32,
+   "size_mb": 30.42,
+   "fp32_mac_share": 0.2448,
+   "box": 0.9725,
+   "point": 0.9086,
+   "mean": 0.9406
+  }
+ ],
+ "ranking": [
+  "/enc/backbone/stages.3/op_list.2/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.1/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.1/local_module/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.4/context_module/main/MatMul_1",
+  "/enc/backbone/stages.4/op_list.2/local_module/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.0/op_list.0/conv/Conv",
+  "/enc/backbone/stages.3/op_list.2/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.1/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.3/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.3/local_module/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.1/local_module/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.2/context_module/main/MatMul",
+  "/enc/backbone/stages.3/op_list.4/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.1/context_module/main/MatMul_1",
+  "/enc/backbone/stages.3/op_list.4/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.2/local_module/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.2/context_module/main/MatMul_1",
+  "/enc/backbone/stages.4/op_list.1/context_module/main/MatMul",
+  "/enc/backbone/stages.4/op_list.3/context_module/main/MatMul_1",
+  "/enc/backbone/stages.4/op_list.3/context_module/main/MatMul",
+  "/enc/backbone/stages.4/op_list.4/local_module/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.3/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.4/context_module/main/MatMul",
+  "/enc/backbone/stages.4/op_list.4/local_module/main/point_conv/conv/Conv",
+  "/enc/neck/output_ops.0/op_list.0/conv/Conv",
+  "/enc/neck/input_ops.0/op_list.0/conv/Conv",
+  "/enc/neck/middle/op_list.3/main/spatial_conv/conv/Conv",
+  "/enc/neck/middle/op_list.0/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.0/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.0/main/depth_conv/conv/Conv",
+  "/enc/backbone/stages.0/op_list.1/main/conv1/conv/Conv",
+  "/enc/neck/middle/op_list.1/main/spatial_conv/conv/Conv",
+  "/enc/neck/middle/op_list.2/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.3/local_module/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.0/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.2/op_list.0/main/point_conv/conv/Conv",
+  "/enc/neck/middle/op_list.0/main/spatial_conv/conv/Conv",
+  "/enc/neck/middle/op_list.3/main/point_conv/conv/Conv",
+  "/enc/neck/middle/op_list.2/main/spatial_conv/conv/Conv",
+  "/enc/neck/middle/op_list.1/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.4/context_module/main/aggreg.0/aggreg.0.1/Conv",
+  "/enc/backbone/stages.4/op_list.4/context_module/main/aggreg.0/aggreg.0.0/Conv",
+  "/enc/backbone/stages.1/op_list.1/main/spatial_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.4/local_module/main/inverted_conv/conv/Conv",
+  "/enc/backbone/stages.2/op_list.0/main/spatial_conv/conv/Conv",
+  "/enc/backbone/stages.1/op_list.0/main/spatial_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.3/main/inverted_conv/conv/Conv",
+  "/enc/neck/input_ops.1/op_list.0/conv/Conv",
+  "/enc/backbone/stages.2/op_list.1/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.0/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.2/op_list.1/main/spatial_conv/conv/Conv",
+  "/enc/backbone/stages.1/op_list.0/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.1/context_module/main/aggreg.0/aggreg.0.1/Conv",
+  "/enc/backbone/stages.4/op_list.2/local_module/main/inverted_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.2/context_module/main/proj/conv/Conv",
+  "/enc/backbone/stages.4/op_list.1/local_module/main/inverted_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.2/context_module/main/aggreg.0/aggreg.0.1/Conv",
+  "/enc/backbone/stages.1/op_list.1/main/point_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.3/context_module/main/aggreg.0/aggreg.0.1/Conv",
+  "/enc/backbone/stages.4/op_list.0/main/inverted_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.3/context_module/main/qkv/conv/Conv",
+  "/enc/backbone/stages.0/op_list.1/main/conv2/conv/Conv",
+  "/enc/backbone/stages.4/op_list.1/context_module/main/proj/conv/Conv",
+  "/enc/backbone/stages.4/op_list.3/context_module/main/proj/conv/Conv",
+  "/enc/backbone/stages.4/op_list.2/context_module/main/aggreg.0/aggreg.0.0/Conv",
+  "/enc/backbone/stages.4/op_list.3/context_module/main/aggreg.0/aggreg.0.0/Conv",
+  "/enc/backbone/stages.4/op_list.3/local_module/main/inverted_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.4/main/inverted_conv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.2/context_module/main/qkv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.2/main/inverted_conv/conv/Conv",
+  "/enc/backbone/stages.3/op_list.1/main/inverted_conv/conv/Conv",
+  "/enc/neck/input_ops.2/op_list.0/conv/Conv",
+  "/enc/backbone/stages.4/op_list.4/context_module/main/qkv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.4/context_module/main/proj/conv/Conv",
+  "/enc/backbone/stages.4/op_list.1/context_module/main/qkv/conv/Conv",
+  "/enc/backbone/stages.4/op_list.1/context_module/main/aggreg.0/aggreg.0.0/Conv",
+  "/enc/backbone/stages.3/op_list.0/main/inverted_conv/conv/Conv"
+ ],
+ "curve_cap3": [
+  {
+   "k": 28,
+   "fp32_mac_share": 0.0879,
+   "box": 0.949,
+   "point": 0.8717,
+   "mean": 0.9103
+  },
+  {
+   "k": 32,
+   "fp32_mac_share": 0.1252,
+   "box": 0.9705,
+   "point": 0.9171,
+   "mean": 0.9438
+  },
+  {
+   "k": 40,
+   "fp32_mac_share": 0.1914,
+   "box": 0.9763,
+   "point": 0.9535,
+   "mean": 0.9649
+  },
+  {
+   "k": 48,
+   "fp32_mac_share": 0.267,
+   "box": 0.9799,
+   "point": 0.9359,
+   "mean": 0.9579
+  }
+ ]
+}

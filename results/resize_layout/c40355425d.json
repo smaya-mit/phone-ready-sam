@@ -1,0 +1,162 @@
+{
+  "session_id": "c40355425d",
+  "env": {
+    "session_id": "c40355425d",
+    "who": "tannyj17",
+    "host": "Jacks-M4-MacAir",
+    "os": "Darwin 27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "cores_physical": 10,
+    "cores_logical": 10,
+    "python": "3.13.13",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.23.2",
+    "numpy": "2.4.6",
+    "torch": "2.14.1",
+    "repo_commit": "7c85bc8",
+    "efficientvit_commit": "de7d7733cc0329f391b33f1f459271562ec27bd5"
+  },
+  "settings": {
+    "fp32": "models/l0_encoder.fp32_static.onnx",
+    "headline": "models/l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+    "threads": 4,
+    "rounds": 3,
+    "runs": 30,
+    "warmup": 5,
+    "out": "results/resize_layout"
+  },
+  "nhwc_resizes": 3,
+  "max_abs_diff": 1.214444637298584e-06,
+  "headline_resizes": {
+    "all": [
+      {
+        "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+        "sizes": [
+          1,
+          64,
+          64,
+          256
+        ],
+        "layout": "NHWC",
+        "fed_by": "DequantizeLinear"
+      },
+      {
+        "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+        "sizes": [
+          1,
+          64,
+          64,
+          256
+        ],
+        "layout": "NHWC",
+        "fed_by": "DequantizeLinear"
+      },
+      {
+        "node": "/enc/neck/input_ops.2/op_list.1/Resize",
+        "sizes": [
+          1,
+          64,
+          64,
+          256
+        ],
+        "layout": "NHWC",
+        "fed_by": "DequantizeLinear"
+      }
+    ],
+    "extended": [
+      {
+        "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+        "sizes": [
+          1,
+          256,
+          64,
+          64
+        ],
+        "layout": "NCHW",
+        "fed_by": "DequantizeLinear"
+      },
+      {
+        "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+        "sizes": [
+          1,
+          256,
+          64,
+          64
+        ],
+        "layout": "NCHW",
+        "fed_by": "DequantizeLinear"
+      },
+      {
+        "node": "/enc/neck/input_ops.2/op_list.1/Resize",
+        "sizes": [
+          1,
+          256,
+          64,
+          64
+        ],
+        "layout": "NCHW",
+        "fed_by": "DequantizeLinear"
+      }
+    ]
+  },
+  "profile": {
+    "fp32 opt-disable (reported)": {
+      "resize_ms": 68.45,
+      "transpose_ms": 1.04,
+      "kernel_total_ms": 234.5
+    },
+    "fp32 opt-all": {
+      "resize_ms": 66.64,
+      "transpose_ms": 10.84,
+      "kernel_total_ms": 229.1
+    },
+    "fp32-nhwc-resize opt-disable": {
+      "resize_ms": 2.75,
+      "transpose_ms": 1.73,
+      "kernel_total_ms": 167.0
+    },
+    "headline opt-all (reported)": {
+      "resize_ms": 2.76,
+      "transpose_ms": 3.12,
+      "kernel_total_ms": 150.6
+    },
+    "headline opt-extended": {
+      "resize_ms": 71.13,
+      "transpose_ms": 0.0,
+      "kernel_total_ms": 222.0
+    }
+  },
+  "timing": {
+    "fp32 opt-disable (reported)": {
+      "median_ms": 237.1,
+      "p10_ms": 227.2,
+      "p90_ms": 254.5,
+      "n": 90
+    },
+    "fp32 opt-all": {
+      "median_ms": 235.6,
+      "p10_ms": 226.1,
+      "p90_ms": 247.5,
+      "n": 90
+    },
+    "fp32-nhwc-resize opt-disable": {
+      "median_ms": 167.3,
+      "p10_ms": 158.5,
+      "p90_ms": 179.8,
+      "n": 90
+    },
+    "headline opt-all (reported)": {
+      "median_ms": 162.1,
+      "p10_ms": 155.2,
+      "p90_ms": 167.0,
+      "n": 90
+    },
+    "headline opt-extended": {
+      "median_ms": 241.7,
+      "p10_ms": 232.3,
+      "p90_ms": 307.2,
+      "n": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "samphone-browser-drivers",
+  "private": true,
+  "type": "module",
+  "description": "Headless-Chrome drivers for the WebGPU test pages (docs/phase4-reproduce.md)",
+  "dependencies": { "playwright-core": "^1.59.1" }
+}

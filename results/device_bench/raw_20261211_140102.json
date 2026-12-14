@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "wasm",
+  "adapter": "",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T19:00:35.631Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1859-p1"
+ },
+ "results": [
+  {
+   "key": "cpu_fp32_nhwc",
+   "label": "L0 FP32, Resizes channels-last (fair baseline), opt off",
+   "variant": "fp32-static-nhwc-resize-optdisabled",
+   "family": "l0",
+   "input_size": 512,
+   "file": "l0_encoder.fp32_static_nhwc_resize.onnx",
+   "size_mb": 117.4,
+   "ready_ms_median": 1587.7800000000007,
+   "median_ms": 858.3200000000015,
+   "p10_ms": 844.0079999999973,
+   "p90_ms": 896.9259999999977,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.9999999999788276,
+   "crashes": 0,
+   "times_ms": [
+    897.3400000000001,
+    896.8799999999974,
+    858.8800000000047,
+    844.6799999999967,
+    837.9600000000028,
+    857.7599999999984,
+    847.3199999999997,
+    850.0399999999972,
+    864.8000000000029,
+    870.9799999999996
+   ],
+   "ready_ms": [
+    1587.7800000000007
+   ]
+  }
+ ]
+}

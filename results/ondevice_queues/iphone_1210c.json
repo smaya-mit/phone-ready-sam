@@ -1,0 +1,43 @@
+[
+ {
+  "model": "evit-sam-l0",
+  "variant": "w8a8-bc-sq-foldonly-mixed-k28-nr",
+  "encoder": "models/l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+  "decoder": "models/l0_decoder.fp32_4mask.onnx",
+  "ep": "wasm"
+ },
+ {
+  "model": "edgesam-3x",
+  "variant": "fp32",
+  "ep": "wasm"
+ },
+ {
+  "model": "evit-sam-l0",
+  "variant": "fp32-4mask",
+  "encoder": "models/l0_encoder.fp32_static.onnx",
+  "decoder": "models/l0_decoder.fp32_4mask.onnx",
+  "ep": "wasm"
+ },
+ {
+  "model": "evit-sam-l0",
+  "variant": "w8-fp16-bc-webgpu-all16",
+  "encoder": "models/l0_encoder.w8_fp16_bc_webgpu_all16.onnx",
+  "decoder": "models/l0_decoder.fp32_4mask.onnx",
+  "ep": "webgpu",
+  "split": "select",
+  "max_images": 50,
+  "log": false
+ },
+ {
+  "model": "edgesam-3x",
+  "variant": "fp32",
+  "ep": "webgpu"
+ },
+ {
+  "model": "evit-sam-l0",
+  "variant": "fp32-4mask",
+  "encoder": "models/l0_encoder.fp32_static.onnx",
+  "decoder": "models/l0_decoder.fp32_4mask.onnx",
+  "ep": "webgpu"
+ }
+]

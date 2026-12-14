@@ -1,0 +1,22 @@
+.venv
+.cache/
+models/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.onnx
+*.ort
+*.pt
+.DS_Store
+notebooks/_test*.ipynb
+
+# browser demo: filled by scripts/prepare_web_demo.py
+demo/web/models/
+demo/web/vendor/
+demo/web/samples/
+demo/web/ref
+node_modules/
+
+# written by the export, not part of the project
+.export-source

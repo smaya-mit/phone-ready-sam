@@ -1,0 +1,84 @@
+<!-- AI USE DISCLAIMER - Generated with Claude Opus 5.5 (Claude Code) -->
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench, one model per tab</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 12px; max-width: 700px; }
+  button { font-size: 20px; padding: 14px 18px; width: 100%; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 3px 5px; text-align: left; }
+  .note { color: #555; font-size: 14px; }
+  .cur { background: #fff3c4; }
+</style>
+<h2>Encoder bench: one model per fresh tab</h2>
+<p class="note">
+  iOS Safari slows down and crashes when one page loads many models, so each model runs in its own
+  new tab (a fresh browser process), sends its timings to the laptop and closes itself. Tap the
+  button, wait for that tab to close (close it yourself if it doesn't), and tap again when the
+  cool-down ends (it starts when you are back on this page). Pass 2 runs the models in reverse order, so warming up affects every model
+  equally. Progress is saved on this phone; reopen this link to continue.
+</p>
+<button id="go">Start</button>
+<div id="status" class="note"></div>
+<table id="plan"></table>
+<script>
+  const q = new URLSearchParams(location.search);
+  const EP = q.get("ep") === "wasm" ? "wasm" : "webgpu";
+  const models = (q.get("models") || "").split(",").filter(Boolean);
+  const passes = +(q.get("passes") || 2), cool = +(q.get("cool") || 45);
+  const KEY = `steps:${EP}:${passes}:${models.join(",")}`;
+  if (q.get("fresh")) {
+    localStorage.removeItem(KEY);
+    q.delete("fresh");
+    history.replaceState(null, "", `${location.pathname}?${q}`);
+  }
+  let st = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (!st) {
+    const run = new Date().toISOString().replace(/[-:]/g, "").slice(0, 13); // e.g. 20261211T1145
+    const steps = [];
+    for (let p = 1; p <= passes; p++) for (const m of p % 2 ? models : [...models].reverse()) steps.push({ m, p });
+    st = { run, steps, i: 0, last: 0 };
+  }
+  const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+  save();
+  const $ = (id) => document.getElementById(id);
+  function render() {
+    $("plan").innerHTML = "<tr><th>#</th><th>Pass</th><th>Model</th><th></th></tr>" + st.steps.map((s, k) =>
+      `<tr class="${k === st.i ? "cur" : ""}"><td>${k + 1}</td><td>${s.p}</td><td>${s.m}</td><td>${k < st.i ? "opened" : k === st.i ? "next" : ""}</td></tr>`).join("");
+    if (st.i >= st.steps.length) {
+      $("go").textContent = "All done";
+      $("go").disabled = true;
+      $("status").textContent = `Run ${st.run} finished. Tell the laptop.`;
+      return;
+    }
+    const wait = Math.ceil(cool - (Date.now() - st.last) / 1000);
+    const s = st.steps[st.i];
+    if (st.last && wait > 0) {
+      $("go").disabled = true;
+      $("go").textContent = `Cooling down… ${wait} s`;
+    } else {
+      $("go").disabled = false;
+      $("go").textContent = `Run ${st.i + 1} / ${st.steps.length}: ${s.m}`;
+    }
+    $("status").textContent = `${EP} · run ${st.run} · ${passes} passes · ${cool} s cool-down`;
+  }
+  $("go").onclick = () => {
+    const s = st.steps[st.i];
+    const u = new URL("../bench.html", location.href);
+    u.search = new URLSearchParams({ ep: EP, models: s.m, rounds: 1, auto: 1, report: 1, fresh: 1, close: 1, tag: `${st.run}-p${s.p}` });
+    st.i++;
+    st.last = Date.now(); // reset again when this page is back in front (see below)
+    save();
+    window.open(u.href, "_blank", "noopener");
+    render();
+  };
+  // the cool-down starts when this launcher is back in front (the bench tab has finished or closed)
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && st.i > 0) { st.last = Date.now(); save(); render(); }
+  });
+  setInterval(render, 1000);
+  render();
+</script>
+</html>

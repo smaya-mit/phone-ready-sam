@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "wasm",
+  "adapter": "",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T19:03:09.503Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1859-p1"
+ },
+ "results": [
+  {
+   "key": "cpu_headline_ext",
+   "label": "L0 headline (V4), opt extended (no channels-last layout)",
+   "variant": "w8a8-bc-sq-foldonly-mixed-k28-nr-optextended",
+   "family": "l0",
+   "input_size": 512,
+   "file": "l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+   "size_mb": 30.6,
+   "ready_ms_median": 1766.3000000000002,
+   "median_ms": 988.4700000000003,
+   "p10_ms": 965.9419999999999,
+   "p90_ms": 996.4760000000003,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.982832126224851,
+   "crashes": 0,
+   "times_ms": [
+    956.7799999999988,
+    966.96,
+    969.8200000000006,
+    977.1599999999999,
+    995.9400000000005,
+    1001.2999999999993,
+    986.7199999999993,
+    995.7800000000007,
+    990.2200000000012,
+    993.4399999999987
+   ],
+   "ready_ms": [
+    1766.3000000000002
+   ]
+  }
+ ]
+}

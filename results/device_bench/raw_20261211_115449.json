@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "webgpu",
+  "adapter": "apple apple apple apple",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T16:54:46.738Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1643-p2"
+ },
+ "results": [
+  {
+   "key": "gpu_edgesam",
+   "label": "EdgeSAM-3x (FP32)",
+   "variant": "edgesam-3x",
+   "family": "edgesam",
+   "input_size": 1024,
+   "file": "edge_sam_3x_encoder.onnx",
+   "size_mb": 21.1,
+   "ready_ms_median": 910.26,
+   "median_ms": 154.57000000000016,
+   "p10_ms": 148.9619999999996,
+   "p90_ms": 164.28799999999976,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.9999999999366818,
+   "crashes": 0,
+   "times_ms": [
+    155.55999999999995,
+    164.3599999999999,
+    152.06000000000017,
+    154.84000000000015,
+    149.01999999999953,
+    148.44000000000005,
+    154.30000000000018,
+    159.27999999999975,
+    151.50000000000045,
+    164.27999999999975
+   ],
+   "ready_ms": [
+    910.26
+   ]
+  }
+ ]
+}

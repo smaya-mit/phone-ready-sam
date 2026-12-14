@@ -1,0 +1,162 @@
+{
+  "session_id": "cb4c6f236c",
+  "env": {
+    "session_id": "cb4c6f236c",
+    "who": "seetha",
+    "host": "Seethalaptop",
+    "os": "Linux 6.18.33.2-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz",
+    "cores_physical": 4,
+    "cores_logical": 8,
+    "python": "3.13.15",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.23.2",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "repo_commit": "48364fc-dirty",
+    "efficientvit_commit": "de7d7733cc0329f391b33f1f459271562ec27bd5"
+  },
+  "settings": {
+    "fp32": "models/l0_encoder.fp32_static.onnx",
+    "headline": "models/l0_encoder.w8a8_bc_sq_foldonly_mixed_k28_nr.onnx",
+    "threads": 4,
+    "rounds": 3,
+    "runs": 30,
+    "warmup": 5,
+    "out": "/tmp/claude-1000/s/907685146739/scratchpad/rl"
+  },
+  "nhwc_resizes": 3,
+  "max_abs_diff": 9.98377799987793e-07,
+  "headline_resizes": {
+    "all": [
+      {
+        "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+        "sizes": [
+          1,
+          64,
+          64,
+          256
+        ],
+        "layout": "NHWC",
+        "fed_by": "DequantizeLinear"
+      },
+      {
+        "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+        "sizes": [
+          1,
+          64,
+          64,
+          256
+        ],
+        "layout": "NHWC",
+        "fed_by": "DequantizeLinear"
+      },
+      {
+        "node": "/enc/neck/input_ops.2/op_list.1/Resize",
+        "sizes": [
+          1,
+          64,
+          64,
+          256
+        ],
+        "layout": "NHWC",
+        "fed_by": "DequantizeLinear"
+      }
+    ],
+    "extended": [
+      {
+        "node": "/enc/neck/input_ops.0/op_list.1/Resize",
+        "sizes": [
+          1,
+          256,
+          64,
+          64
+        ],
+        "layout": "NCHW",
+        "fed_by": "DequantizeLinear"
+      },
+      {
+        "node": "/enc/neck/input_ops.1/op_list.1/Resize",
+        "sizes": [
+          1,
+          256,
+          64,
+          64
+        ],
+        "layout": "NCHW",
+        "fed_by": "DequantizeLinear"
+      },
+      {
+        "node": "/enc/neck/input_ops.2/op_list.1/Resize",
+        "sizes": [
+          1,
+          256,
+          64,
+          64
+        ],
+        "layout": "NCHW",
+        "fed_by": "DequantizeLinear"
+      }
+    ]
+  },
+  "profile": {
+    "fp32 opt-disable (reported)": {
+      "resize_ms": 170.07,
+      "transpose_ms": 0.89,
+      "kernel_total_ms": 642.1
+    },
+    "fp32 opt-all": {
+      "resize_ms": 179.62,
+      "transpose_ms": 0.0,
+      "kernel_total_ms": 635.5
+    },
+    "fp32-nhwc-resize opt-disable": {
+      "resize_ms": 8.43,
+      "transpose_ms": 2.95,
+      "kernel_total_ms": 563.3
+    },
+    "headline opt-all (reported)": {
+      "resize_ms": 8.05,
+      "transpose_ms": 7.23,
+      "kernel_total_ms": 373.8
+    },
+    "headline opt-extended": {
+      "resize_ms": 224.12,
+      "transpose_ms": 0.0,
+      "kernel_total_ms": 596.0
+    }
+  },
+  "timing": {
+    "fp32 opt-disable (reported)": {
+      "median_ms": 985.4,
+      "p10_ms": 787.2,
+      "p90_ms": 1171.3,
+      "n": 90
+    },
+    "fp32 opt-all": {
+      "median_ms": 921.0,
+      "p10_ms": 838.3,
+      "p90_ms": 1284.6,
+      "n": 90
+    },
+    "fp32-nhwc-resize opt-disable": {
+      "median_ms": 784.1,
+      "p10_ms": 715.0,
+      "p90_ms": 1290.3,
+      "n": 90
+    },
+    "headline opt-all (reported)": {
+      "median_ms": 481.5,
+      "p10_ms": 456.6,
+      "p90_ms": 679.3,
+      "n": 90
+    },
+    "headline opt-extended": {
+      "median_ms": 787.4,
+      "p10_ms": 724.8,
+      "p90_ms": 962.7,
+      "n": 90
+    }
+  }
+}

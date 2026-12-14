@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "webgpu",
+  "adapter": "apple apple apple apple",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T19:27:07.104Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1914-p3"
+ },
+ "results": [
+  {
+   "key": "gpu_g1",
+   "label": "GPU ladder G1: FP32 weights, all FP16",
+   "variant": "fp16-webgpu",
+   "family": "l0",
+   "input_size": 512,
+   "file": "l0_encoder.fp16_webgpu.onnx",
+   "size_mb": 58.9,
+   "ready_ms_median": 1545.3199999999997,
+   "median_ms": 170.01999999999953,
+   "p10_ms": 164.52999999999892,
+   "p90_ms": 176.75400000000172,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.9195567284377573,
+   "crashes": 0,
+   "times_ms": [
+    161.5600000000004,
+    166.2400000000007,
+    170.28000000000065,
+    174.6200000000008,
+    164.85999999999876,
+    169.63999999999942,
+    173.42000000000007,
+    179.04000000000087,
+    176.50000000000182,
+    169.7599999999984
+   ],
+   "ready_ms": [
+    1545.3199999999997
+   ]
+  }
+ ]
+}

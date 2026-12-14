@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "wasm",
+  "adapter": "",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T17:22:29.630Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1713-p2"
+ },
+ "results": [
+  {
+   "key": "cpu_fp32",
+   "label": "L0 FP32 original",
+   "variant": "fp32-static",
+   "family": "l0-fp32",
+   "input_size": 512,
+   "file": "l0_encoder.fp32_static.onnx",
+   "size_mb": 117.4,
+   "ready_ms_median": 3240.140000000005,
+   "median_ms": 977.9200000000019,
+   "p10_ms": 959.5659999999992,
+   "p90_ms": 989.3400000000016,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.9999999999803255,
+   "crashes": 0,
+   "times_ms": [
+    947.0200000000004,
+    982.0199999999968,
+    981.2000000000007,
+    967.5399999999972,
+    974.640000000003,
+    963.8800000000047,
+    960.9599999999991,
+    988.5199999999968,
+    995.9999999999964,
+    988.6000000000022
+   ],
+   "ready_ms": [
+    3240.140000000005
+   ]
+  }
+ ]
+}

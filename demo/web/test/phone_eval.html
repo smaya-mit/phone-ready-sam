@@ -1,0 +1,186 @@
+<!-- AI USE DISCLAIMER - Generated with Claude Opus 5.5 (Claude Code) -->
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-device eval worker</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 12px; }
+  #out { white-space: pre-wrap; font: 12px ui-monospace, monospace; }
+  #big { font-size: 28px; font-weight: 600; margin: 8px 0; }
+</style>
+<div id="big">starting…</div>
+<div>Keep this page open and on screen until it says DONE. The phone can stay plugged in.</div>
+<pre id="out"></pre>
+<script type="module">
+// Worker page for src/eval_on_device.py: the WHOLE model runs here (encoder on the
+// chosen backend, FP32 decoder and mask post-processing on the CPU via WebAssembly), with the
+// same JavaScript the demo uses (sam.js, checked against Python). The laptop only hands out
+// each photo (already resized, as preprocess.py does) with its prompts, and scores the masks.
+import { Sam, encoderInput } from "../sam.js";
+const out = document.getElementById("out");
+const big = document.getElementById("big");
+/** Tell the laptop what happened (it prints it with the time), so crashes can be told apart
+ * from the page being hidden. Never throws. */
+const report = (msg) => fetch("/api/log", { method: "POST", body: String(msg), keepalive: true }).catch(() => {});
+document.addEventListener("visibilitychange", () => report(`page ${document.visibilityState}`));
+const log = (...a) => { out.textContent = (a.join(" ") + "\n" + out.textContent).slice(0, 20000); console.log(...a); };
+
+async function fetchRetry(url, opts, tries = 8) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, opts);
+      if (r.ok) return r;
+      throw new Error(`HTTP ${r.status}`);
+    } catch (e) {
+      if (i >= tries) throw e;
+      log(`retry ${i}: ${url}: ${e.message || e}`);
+      await new Promise((ok) => setTimeout(ok, 1000 * i));
+    }
+  }
+}
+
+// Keep the screen on (Safari 16.4+), so iOS doesn't pause the page.
+let lock = null;
+// No reloads inside a model's run: on iOS Safari a page started by location.reload() inherits
+// the old page's memory and crashed within 0-12 encodes, while a page started fresh after a
+// crash ran 40 of 40 (test/gpu_stress.html, Dec 10). The page reloads only between models.
+const RELOAD_EVERY = Infinity;
+
+/** A model file, kept in the phone's Cache Storage so reloads don't download it again. */
+async function cachedBytes(url, tag) {
+  const key = `${url}?tag=${encodeURIComponent(tag)}`;
+  try {
+    const cache = await caches.open("phone-eval-models");
+    let r = await cache.match(key);
+    if (!r) {
+      r = await fetchRetry(url);
+      await cache.put(key, r.clone());
+    }
+    return new Uint8Array(await r.arrayBuffer());
+  } catch (e) {
+    log("model cache unavailable, downloading:", e.message || e);
+    return new Uint8Array(await (await fetchRetry(url)).arrayBuffer());
+  }
+}
+
+/** Memory in use, where the browser tells (Chrome, isolated pages); "" elsewhere. */
+async function memInfo() {
+  try {
+    const m = await performance.measureUserAgentSpecificMemory();
+    const by = {};
+    for (const b of m.breakdown) for (const t of b.types) by[t] = (by[t] || 0) + b.bytes;
+    return `, memory ${(m.bytes / 2 ** 20).toFixed(0)} MB ${JSON.stringify(Object.fromEntries(Object.entries(by).map(([k, v]) => [k, Math.round(v / 2 ** 20)])))}`;
+  } catch { return ""; }
+}
+
+async function keepAwake() {
+  try { lock = await navigator.wakeLock?.request("screen"); } catch { /* not allowed: Auto-Lock off instead */ }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
+
+async function gzip(bytes) {
+  if (!self.CompressionStream) return { body: bytes, enc: "identity" };
+  const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
+  return { body: new Uint8Array(await new Response(s).arrayBuffer()), enc: "gzip" };
+}
+
+function pack(mask) { // 1 bit per pixel, MSB first (numpy.unpackbits order)
+  const o = new Uint8Array(Math.ceil(mask.length / 8));
+  for (let i = 0; i < mask.length; i++) if (mask[i]) o[i >> 3] |= 128 >> (i & 7);
+  return o;
+}
+
+async function fetchImage(id) {
+  const meta = await (await fetchRetry(`/api/meta/${id}`)).json();
+  const rgb = new Uint8Array(await (await fetchRetry(`/api/image/${id}`)).arrayBuffer());
+  return { id, meta, rgb };
+}
+
+try {
+  report("page loaded");
+  await keepAwake();
+  const job = await (await fetchRetry("/api/job")).json();
+  if (job.all_done) {
+    big.textContent = "ALL DONE";
+    log("ALL DONE: every model in the queue is finished");
+    throw "all done";
+  }
+  const ep = job.ep;
+  const ort = await import(ep === "webgpu" ? "../vendor/ort/ort.webgpu.min.mjs" : "../vendor/ort/ort.wasm.min.mjs");
+  const build = ep === "webgpu" ? "ort-wasm-simd-threaded.asyncify" : "ort-wasm-simd-threaded";
+  ort.env.wasm.wasmPaths = {
+    mjs: new URL(`../vendor/ort/${build}.mjs`, import.meta.url).href,
+    wasm: new URL(`../vendor/ort/${build}.wasm`, import.meta.url).href,
+  };
+  ort.env.wasm.numThreads = self.crossOriginIsolated ? 4 : 1;
+  ort.env.logLevel = "warning";
+  let adapter = "";
+  if (ep === "webgpu" && navigator.gpu) {
+    const i = (await navigator.gpu.requestAdapter())?.info || {};
+    adapter = [i.vendor, i.architecture, i.device, i.description].filter(Boolean).join(" ");
+  }
+  log(`${job.label}: encoder on ${ep} ${adapter}, decoder on wasm, ${job.todo.length} images, isolated=${self.crossOriginIsolated}`);
+  const encBytes = await cachedBytes(job.encoder, job.tag || job.label);
+  const decBytes = await cachedBytes(job.decoder, job.tag || job.label);
+  let t = performance.now();
+  // Default GPU buffer cache: "lazyRelease" didn't stop the crashes (gpu_stress.html).
+  const gpu = { name: "webgpu" };
+  const encoder = await ort.InferenceSession.create(encBytes, { executionProviders: [ep === "webgpu" ? gpu : ep], graphOptimizationLevel: "all" });
+  const decoder = await ort.InferenceSession.create(decBytes, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+  const readyMs = performance.now() - t;
+  const sam = new Sam(ort, encoder, decoder, { encoderSize: job.size, scoreOutput: job.score_output });
+  log(`sessions ready in ${readyMs.toFixed(0)} ms`);
+  report(`${job.label}: ready in ${readyMs.toFixed(0)} ms, ${job.todo.length} images to do`);
+  const inBuf = new Float32Array(3 * job.size * job.size);
+
+  const t0 = performance.now();
+  let next = job.todo.length ? fetchImage(job.todo[0]) : null;
+  const last = Math.min(job.todo.length, RELOAD_EVERY);
+  for (let k = 0; k < last; k++) {
+    const { id, meta, rgb } = await next;
+    next = k + 1 < last ? fetchImage(job.todo[k + 1]) : null; // prefetch
+    const encMs = await sam.setImage(encoderInput(rgb, meta.nh, meta.nw, 3, job.size, inBuf), meta.h, meta.w);
+    const n = Math.ceil((meta.h * meta.w) / 8);
+    const masks = new Uint8Array(n * meta.anns.length * 2);
+    let decMs = 0, j = 0;
+    for (const a of meta.anns) {
+      // Same order as accuracy.PROMPTS: box, then point.
+      const rb = await sam.predict([], a.box);
+      masks.set(pack(rb.mask), n * j++);
+      const rp = await sam.predict([{ x: a.point[0], y: a.point[1], label: 1 }], null);
+      masks.set(pack(rp.mask), n * j++);
+      decMs += rb.ms + rp.ms;
+    }
+    const { body, enc } = await gzip(masks);
+    await fetchRetry(`/api/result/${id}?enc=${enc}&encode_ms=${encMs.toFixed(2)}&decode_ms=${decMs.toFixed(2)}`, { method: "POST", body });
+    const done = k + 1, left = ((performance.now() - t0) / done) * (job.todo.length - done) / 60000;
+    big.textContent = `${done} / ${job.todo.length} · about ${left.toFixed(0)} min left`;
+    if (done % 25 === 0) log(`${done} / ${job.todo.length}, last encode ${encMs.toFixed(0)} ms`);
+    if (done % 10 === 0) report(`${job.label}: ${done} this load, encode ${encMs.toFixed(0)} ms${await memInfo()}`);
+  }
+  if (last < job.todo.length) {
+    big.textContent = `${job.todo.length - last} images left in this model: reloading to free memory`;
+    await encoder.release();
+    await decoder.release();
+    // Hand the GPU memory back now rather than whenever the old page is collected.
+    if (ep === "webgpu") (await ort.env.webgpu.device)?.destroy();
+    setTimeout(() => location.reload(), 1000);
+    throw "segment done";
+  }
+  await fetchRetry("/api/done", { method: "POST", body: JSON.stringify({ ep, adapter, ready_ms: readyMs, user_agent: navigator.userAgent, isolated: self.crossOriginIsolated }) });
+  big.textContent = "DONE";
+  log("DONE");
+  // Next model in the queue: reload, so each model gets a fresh onnxruntime-web instance.
+  setTimeout(() => location.reload(), 3000);
+} catch (e) {
+  if (e !== "all done" && e !== "segment done") {
+    big.textContent = "ERROR (retrying in 30 s)";
+    log("ERROR", e.message || e);
+    report(`ERROR ${e.message || e}`);
+    fetch("/api/done", { method: "POST", body: JSON.stringify({ error: String(e.message || e) }) });
+    setTimeout(() => location.reload(), 30000); // resumes where it stopped
+  }
+}
+</script>
+</html>

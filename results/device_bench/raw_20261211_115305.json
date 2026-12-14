@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "webgpu",
+  "adapter": "apple apple apple apple",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T16:52:54.753Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1643-p1"
+ },
+ "results": [
+  {
+   "key": "gpu_headline",
+   "label": "L0 headline for GPU (V4 plan, FP16 + INT8 grid)",
+   "variant": "headline-webgpu",
+   "family": "l0",
+   "input_size": 512,
+   "file": "l0_encoder.headline_webgpu.onnx",
+   "size_mb": 30.2,
+   "ready_ms_median": 2606.34,
+   "median_ms": 327.87999999999965,
+   "p10_ms": 283.5359999999999,
+   "p90_ms": 343.10800000000097,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.9793526615859334,
+   "crashes": 0,
+   "times_ms": [
+    327.96000000000004,
+    339.0000000000009,
+    331.3000000000002,
+    331.89999999999964,
+    327.28000000000065,
+    327.7999999999993,
+    380.08000000000175,
+    285.2399999999998,
+    289.46000000000095,
+    268.2000000000007
+   ],
+   "ready_ms": [
+    2606.34
+   ]
+  }
+ ]
+}

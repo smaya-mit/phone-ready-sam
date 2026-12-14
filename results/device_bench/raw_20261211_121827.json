@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "ep": "wasm",
+  "adapter": "",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5.2 Mobile/15E148 Safari/604.1",
+  "crossOriginIsolated": true,
+  "warmup": 3,
+  "runs": 10,
+  "rounds": 1,
+  "date": "2026-12-11T17:18:15.362Z",
+  "ort": "1.31.1",
+  "tag": "20261211T1713-p1"
+ },
+ "results": [
+  {
+   "key": "cpu_edgesam",
+   "label": "EdgeSAM-3x (FP32)",
+   "variant": "edgesam-3x",
+   "family": "edgesam",
+   "input_size": 1024,
+   "file": "edge_sam_3x_encoder.onnx",
+   "size_mb": 21.1,
+   "ready_ms_median": 2426.08,
+   "median_ms": 621.5099999999993,
+   "p10_ms": 615.9340000000002,
+   "p90_ms": 631.5280000000001,
+   "n_runs": 10,
+   "cosine_vs_laptop": 0.9999999988005488,
+   "crashes": 0,
+   "times_ms": [
+    639.159999999999,
+    620.9200000000001,
+    616.2600000000002,
+    630.46,
+    626.2800000000007,
+    630.6800000000003,
+    619.3999999999996,
+    617.3799999999992,
+    613,
+    622.0999999999985
+   ],
+   "ready_ms": [
+    2426.08
+   ]
+  }
+ ]
+}
