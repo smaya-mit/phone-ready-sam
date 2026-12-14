@@ -69,9 +69,7 @@ def make_subset(
     """Create the frozen id lists. Done once for the whole team (already committed); never rerun."""
     existing = [split_file(n) for n in sizes if split_file(n).exists()]
     if existing:
-        raise FileExistsError(
-            f"{existing} exist -- the splits are frozen."
-        )
+        raise FileExistsError(f"{existing} exist -- the splits are frozen.")
     coco = coco or load_coco()
     eligible = sorted(
         img_id
